@@ -1,0 +1,1 @@
+- **Design Token**: semantically meaningful property-value pairs. We use these for our colors, for example, by stating that the variable `$whats-on` (a section on the website) corresponds with `$nypl-purple`.
