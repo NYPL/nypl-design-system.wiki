@@ -1,1 +1,2 @@
 - **Design Token**: semantically meaningful property-value pairs. We use these for our colors, for example, by stating that the variable `$whats-on` (a section on the website) corresponds with `$nypl-purple`.
+- **Design Toolkit**: template files and symbol libraries offered in design software. At NYPL, we use [Figma](https://www.figma.com/files/recent).
