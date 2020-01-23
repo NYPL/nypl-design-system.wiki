@@ -10,3 +10,5 @@ This should bump and publish all your changes!
 
 ## Troubleshooting
 If Lerna's saying you have already published your packages, run `lerna publish from-package` and go from there.
+
+If `publish` fails on `mocha`, make sure you have mocha globally installed with `npm install -g mocha`.
