@@ -7,3 +7,6 @@ Then, run `lerna publish` from the root directory.  It should ask you to bump an
 If you run into a permissions error on `react-components/node_modules/@nypl/design-system-icons` folder, just delete this folder.  (it should be empty.  If it's not empty, report the bug, that's not supposed to happen
 
 This should bump and publish all your changes!  
+
+## Troubleshooting
+`lerna publish from-package`: if Lerna's saying you have already published your packages, run this, say no, then re-run `lerna publish`
