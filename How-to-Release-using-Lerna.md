@@ -1,4 +1,4 @@
-To release a new version of Design System, first make sure that everything is committed on `development` and that all tests are passing.
+To release a new version of Design System, first make sure that everything is committed on `development` and that all tests are passing. Run an `npm run install-all` if you have pulled in a lot of new changes.
 
 Remove the `prerelease` tag and bump the versions in the changelog only. **Do not** bump the versions in `package.json`.  Commit this.  
 
