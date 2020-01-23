@@ -9,4 +9,4 @@ If you run into a permissions error on `react-components/node_modules/@nypl/desi
 This should bump and publish all your changes!  
 
 ## Troubleshooting
-`lerna publish from-package`: if Lerna's saying you have already published your packages, run this, say no, then re-run `lerna publish`
+If Lerna's saying you have already published your packages, run `lerna publish from-package` and go from there.
