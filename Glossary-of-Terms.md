@@ -2,7 +2,7 @@
 - **Design Toolkit**: template files and symbol libraries offered in design software. At NYPL, we use [Figma](https://www.figma.com/files/recent).
 - **Component**: A component is a unit within our design system. A component can be the smallest possible unit (atom) or a collection of other design system units (molecules, organisms).
 - **Subcomponent**: Many components are collections of other components. In the context of a component built of other components, those latter components are called subcomponents.
-- **State**: Components can have a state, such as how two timestamps can affect the state a component chooses to display itself in. For example, a date bar that receives a timestamp in the past will display “Event as ended”, but a date bar that receives a timestamp in the future will display “Coming soon”.
+- **State**: Components can have a state, such as how two timestamps can affect the state a component chooses to display itself in. For example, a date bar that receives a timestamp in the past will display “Event as ended”, but a date bar that receives a timestamp in the future will display “Coming soon”. Links are another example of something with states—`<a>` tags have the states `:hover`, `:active`, and `:visited`.
 - **Parameters**: Components can have parameters, such as “optional image”, or “required header”. These parameters and their addition, absence, and/or differences create variations.
 - **Variations**: A component with parameters applied is a variation.
 - **Automatic**: Components can be populated with data that is the result of an API response or a query response. When that is the case we label the component automatic. This definition is only added at the Template level.
