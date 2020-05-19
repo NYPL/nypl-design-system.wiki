@@ -1,5 +1,5 @@
-| Name              | Code                            | Storybook
-|-------------------|---------------------------------|
+| Name              | Code                            | Storybook            |
+|-------------------|---------------------------------| ---------------------|
 | Button            | [Folder](https://github.com/NYPL/nypl-design-system/tree/development/src/react-components/src/components/01-atoms/Button)  | [Storybook](https://nypl.github.io/nypl-design-system/storybook/storybook-static/react/index.html?path=/story/button--button-filled-icon)
 
 Buttons are used in our library for Calls To Action (CTAs). 
