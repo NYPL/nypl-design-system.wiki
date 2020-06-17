@@ -3,17 +3,11 @@ All branches must be created from the `development` branch.
 
 ## Types of Reviews
 ### Code Review
-Code itself passes standards/best practices for that language and the components’ abilities match those described in the relevant [design documentation](http://themetronome.co/). It must also include updates to the Changelog in the “Unreleased” section. When opening a PR, the PR should have the label “Needs Review”. When a code review is complete, the “Code Review Complete” label is added. Code reviews must go through one of the maintainers.
+Code itself passes standards/best practices for that language and the components’ abilities match those described in the relevant [design documentation](http://themetronome.co/). It must also include updates to the CHANGELOG in the “Unreleased” section. When opening a PR, the PR should have the label “Needs Review”. When a code review is complete, the “Code Review Complete” label is added. Code reviews must go through one of the maintainers.
 
 **Maintainers:**
-- Crystal Ngai ([hokei](http://github.com/hokei), speciality in react)
-- Helen V. Holmes ([helenvholmes](https://github.com/helenvholmes), speciality in twig and CSS)
-
-### Design Review
-Design review refers specifically to ensuring that the pull request’s graphic elements match Figma and have been verified at UX defined viewports and in-between screen sizes to ensure that everything looks good at any screen size, including its interaction states. When opening a PR, the PR should have the label “Needs Design Review”. When a design review is complete and approved, the “Design Review Complete” label is added.
-
-**Design Reviewer:**
-_Currently unfilled and being completed by Helen V. Holmes ([helenvholmes](https://github.com/helenvholmes))_
+- Helen V. Holmes ([scooooooooby](https://github.com/scooooooooby)
+- Crystal Ngai ([hokei](http://github.com/hokei)
 
 ## Approvals
 All code reviews must be approved by at least 1 maintainer. If a review is for a new component and includes design elements as opposed to simply _functionality_ improvements, a design reviewer must be flagged as well. All PRs need at least one review in order to be merged into `development`. When all proper approvals have been given, reviewers should apply the “Ship It” label.
@@ -49,3 +43,8 @@ PR creators must:
   - Has the “Ship It!” label
   - Up-to-date with base branch
 - Check PR status during the day
+
+### Storybook
+There should be no need to run the static Storybook instances. If the static Storybook npm script is run, make sure to not commit the `storybook/storybook-static` directory.
+
+When change are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. If this needs to be tested locally, run `npm run storybook:static` and then view the `storybook/index.html` file in a browser. No server needs to be running since this is a static web site.
