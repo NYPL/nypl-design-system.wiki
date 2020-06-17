@@ -1,3 +1,0 @@
-Separate from improvements to components (either by authoring new ones or improving functionality of existing ones) sometimes we need to make architectural improvements to Storybook, Travis, or something else non-specified. 
-
-These reviews are subject to the processes specified in [Reviews for Creating/Updating Components within the Design System](https://github.com/NYPL/nypl-design-system/wiki/Contributing-to-the-Design-System) under [Code Review](https://github.com/NYPL/nypl-design-system/wiki/Contributing-to-the-Design-System#code-review) and [Approvals](https://github.com/NYPL/nypl-design-system/wiki/Contributing-to-the-Design-System#approvals). 
