@@ -3,34 +3,28 @@ All branches must be created from the `development` branch.
 
 ## Types of Reviews
 ### Code Review
-Code itself passes standards/best practices for that language and the components’ abilities match those described in the relevant [design documentation](http://themetronome.co/). It must also include updates to the CHANGELOG in the “Unreleased” section. When opening a PR, the PR should have the label “Needs Review”. When a code review is complete, the “Code Review Complete” label is added. Code reviews must go through one of the maintainers.
+Code itself passes standards/best practices for that language and the components’ abilities match those described in the relevant [design documentation](http://themetronome.co/). It must also include updates to the CHANGELOG in the “Unreleased” section. When opening a PR, the PR should have the label “Needs Review”. When a code review is complete, the “Approved” label is added. Code reviews must go through one of the maintainers.
 
 **Maintainers:**
 - Helen V. Holmes ([scooooooooby](https://github.com/scooooooooby)
 - Crystal Ngai ([hokei](http://github.com/hokei)
 
 ## Approvals
-All code reviews must be approved by at least 1 maintainer. If a review is for a new component and includes design elements as opposed to simply _functionality_ improvements, a design reviewer must be flagged as well. All PRs need at least one review in order to be merged into `development`. When all proper approvals have been given, reviewers should apply the “Ship It” label.
-
-## PR Restrictions
-Currently there are no restrictions in the way that PRs can be named. This will change in the future when we have multidev environments set up and working, work which is being tracked with [issue #15](https://github.com/NYPL/nypl-design-system/issues/15).
-
-In the meantime we have been prefixing branch names with their related JIRA ticket project and ticket number (e.g., “SFR-648-adds-breadcrumbs”) for added information.
+All code reviews must be approved by at least 1 maintainer.
 
 ## PRs Labels
 We duplicate some of Github’s functionality with labels. We find this is helpful for understanding the status of PRs at a high glance, as well as understanding the status of certain things that Github currently can’t do (such as understanding if a review is in progress, or if a design review has been completed). A list of the labels we have and descriptions of their intended use can be found [here](https://github.com/NYPL/nypl-design-system/labels).
 
 ## Responsibilities of the Reviewer
-Reviews must:
+Reviewers must:
 
 - Change labels according to status
 - Communicate any questions or help via @ comments on the PR using details about the particular question/help needed
-- Communicate via Slack in [#design-system](https://nypl.slack.com/archives/CLH9PL04E) to ping each other notifications of changes or questions needed on a PR
+- Communicate via Slack in [#design-system](https://nypl.slack.com/archives/CLH9PL04E) for real-time collaboration needed to close or approve a PR
 - Follow the steps to build and test the PR
 - Check off the review/test tasks when they pass inspection
 - Add comments to places where code should be changed or questions need answering
-- Add completion labels and use the “Ship It!” label when ready to merge
-- Ping the creator when the change is shippable via Slack
+- Add completion labels and use the “Approved” label when ready to merge
 - Check PR status during the day
 
 ## Responsibility of the PR creator
@@ -40,7 +34,7 @@ PR creators must:
 - Respond in a timely manner to questions or changes requested
 - Merge the code and delete the branch when able to merge
   - Has approval
-  - Has the “Ship It!” label
+  - Has the “Approved” label
   - Up-to-date with base branch
 - Check PR status during the day
 
