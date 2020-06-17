@@ -6,8 +6,8 @@ All branches must be created from the `development` branch.
 Code itself passes standards/best practices for that language and the components’ abilities match those described in the relevant [design documentation](http://themetronome.co/). It must also include updates to the CHANGELOG in the “Unreleased” section. When opening a PR, the PR should have the label “Needs Review”. When a code review is complete, the “Approved” label is added. Code reviews must go through one of the maintainers.
 
 **Maintainers:**
-- Helen V. Holmes ([scooooooooby](https://github.com/scooooooooby)
-- Crystal Ngai ([hokei](http://github.com/hokei)
+- Helen V. Holmes ([scooooooooby](https://github.com/scooooooooby))
+- Crystal Ngai ([hokei](http://github.com/hokei))
 
 ## Approvals
 All code reviews must be approved by at least 1 maintainer.
