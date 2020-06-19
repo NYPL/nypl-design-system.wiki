@@ -1,4 +1,4 @@
-# Reviews for Creating/Updating Components within the Design System
+# Understanding Reviews in the DS
 All branches must be created from the `development` branch.
 
 ## Types of Reviews
