@@ -1,4 +1,7 @@
-# Understanding Reviews in the DS
+## Linting
+This project uses [Prettier](https://github.com/prettier/prettier-vscode) and [Stylelint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint) for linting.
+
+## Understanding Reviews in the DS
 All branches must be created from the `development` branch.
 
 ## Types of Reviews
