@@ -1,3 +1,5 @@
-Welcome to the nypl-design-system wiki!
+Curious about our system? Check out this [introduction to the design system](https://www.youtube.com/watch?v=7eiHEv7HgEE&t=1609s&ab_channel=NYPLDesignSystem).
 
-[Introduction to the design system](https://docs.google.com/presentation/d/1MCHodMduQ2FLXiDo6zxMlIU6IZWFj5N-_0WWBOZK8e0/edit?usp=sharing)
+Want to go more in depth? [Learn about our architecture here](https://docs.google.com/document/d/1AAvpVZHlK9pkOSzNX20FQ1Ygcch2jjJaIrlh8rZ-esM/edit#heading=h.e3vc21q6ur9q).
+
+Want to know where our everyday chatter is? Check our our [Slack channel](https://app.slack.com/client/T025G613T/CLH9PL04E).
