@@ -14,7 +14,7 @@ To get a PR accepted, PR should:
 All of our components should be responsive, accessible, and written mobile-first. Our components don't house state. Check out [Chakra UI](https://chakra-ui.com/) for our design inspiration.
 
 ## Who does approvals?
-All code reviews must be approved by at least 1 maintainer.
+All code reviews must be approved by at least 1 maintainer. As a contributor, please stay on top of re-requesting reviews from your reviewers!
 
 **Maintainers:**
 - Helen V. Holmes ([scooooooooby](https://github.com/scooooooooby))
