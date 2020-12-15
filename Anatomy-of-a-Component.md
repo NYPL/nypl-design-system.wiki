@@ -69,17 +69,6 @@ BasicCheckbox.args = {
         labelContent: <>Label Text</>,
     },
     onChange: () => {},
-};
-&#32;
-export const CheckboxWithLongLabel = Template.bind({});
-CheckboxWithLongLabel.args = {
-    checkboxId: "checkbox2",
-    isSelected: true,
-    labelOptions: {
-        id: "label",
-        labelContent: <>This is a long label but just another example</>,
-    },
-    onChange: () => {},
 };</code></pre>
             </td>
             <td>
