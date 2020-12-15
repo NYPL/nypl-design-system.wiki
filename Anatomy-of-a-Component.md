@@ -19,7 +19,8 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
     <tbody>
         <tr>
             <td>
-<code>.checkbox {
+<pre><code>
+.checkbox {
     align-items: baseline;
     display: flex;
 
@@ -27,7 +28,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
         @include space-inline-xs;
     }
 }
-</code>
+</code></pre>
             </td>
             <td>
                 <p>All components are written to be mobile-first. Our linter organizes properties alphabetically.</p>
