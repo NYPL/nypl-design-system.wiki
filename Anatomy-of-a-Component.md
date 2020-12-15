@@ -12,7 +12,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
 <table>
     <thead>
         <tr>
-            <th>`_Checkbox.scss`</th>
+            <th><code>_Checkbox.scss</code></th>
             <th>Description</th>
         </tr>
     </thead>
