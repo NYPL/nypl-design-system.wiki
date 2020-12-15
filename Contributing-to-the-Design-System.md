@@ -41,3 +41,6 @@ Congrats on your approval! Merge into `development`, please.
 There should be no need to run the static Storybook instances. If the static Storybook npm script is run, make sure to not commit the `storybook/storybook-static` directory.
 
 When change are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. If this needs to be tested locally, run `npm run storybook:static` and then view the `storybook/index.html` file in a browser. No server needs to be running since this is a static web site.
+
+## Need help?
+Are you stuck or unsure how to make some of these things work?  Publish a draft PR and we can provide pointers.  Would you like extra clarification with some of these concepts?  The [Design System slack channel](https://app.slack.com/client/T025G613T/CLH9PL04E) has a bunch of people who want to help.
