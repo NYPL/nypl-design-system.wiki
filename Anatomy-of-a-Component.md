@@ -3,7 +3,7 @@ If you navigate to `src/components/` and then into any of the component folders,
 1. **An `.scss` file.** This styles the component.
 2. **A `.stories` file.** This shows off the component in [Storybook](http://storybook.js.org/), our component viewer.
 3. **A `.test.tsx` file.** This unit tests the component.
-4. **A .tsx` file.** This is the component. 
+4. **A `.tsx` file.** This is the component. 
 
 Occasionally, you will see a folder that doesn't contain a `[component].tsx` file. This sometimes happens when it's determined that there isn't any logic a component needs beyond a simple `div`, but we still want to ship styles for it.
 
