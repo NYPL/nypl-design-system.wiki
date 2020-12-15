@@ -21,9 +21,9 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
             <td>
 <pre><code>.checkbox {
     align-items: baseline;
-    display: flex;</code>
+    display: flex;
     
-    <code>&__input {
+    &__input {
         @include space-inline-xs;
     }
 }</code></pre>
