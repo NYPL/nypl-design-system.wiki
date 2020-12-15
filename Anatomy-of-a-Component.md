@@ -9,10 +9,6 @@ Occasionally, you will see a folder that doesn't contain a `[component].tsx` fil
 
 For the purposes of this documentation we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/checkbox--basic-checkbox) component. Please note that what's in `development` may differ from the examples here.
 
-```css
-laskdjf
-```
-
 <table>
     <thead>
         <tr>
@@ -23,14 +19,14 @@ laskdjf
     <tbody>
         <tr>
             <td>
-<pre><code>.checkbox {
+<div class="highlight highlight-source-css"><pre><code>.checkbox {
     align-items: baseline;
     display: flex;
     
     &__input {
         @include space-inline-xs;
     }
-}</code></pre>
+}</code></pre></div>
             </td>
             <td>
                 <p>All components are written to be mobile-first. Our linter organizes properties alphabetically.</p>
