@@ -148,38 +148,10 @@ describe("Checkbox Test", () => {
         container.setProps({ isSelected: true });
         expect(container.find("input").prop("defaultChecked")).to.equal(true);
     });
-&#32;
-    it("Passes the ref to the input element", () => {
-        const ref = React.createRef<HTMLInputElement>();
-        let callback = stub();
-        const container = Enzyme.mount(
-            <Checkbox
-                checkboxId="CheckboxID-attributes"
-                labelOptions={{
-                    id: "label",
-                    labelContent: <>Label Text</>,
-                }}
-                onChange={callback}
-                ref={ref}
-            ></Checkbox>
-        );
-        expect(container.find("input").instance()).to.equal(ref.current);
-    });
-});</code></pre>
+...</code></pre>
             </td>
             <td>
-                <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/checkbox--basic-checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
-<p>Like the component file itself, this also uses the <code>.tsx</code> file extension. You'll learn more about this in the <code>Checkbox.tsx</code> table below.</p>
-<p>Storybook has great documentation if you've never used it before. <a href="https://storybook.js.org/">Check out their documentation here.</a></p>
-<p>We use <a href="https://storybook.js.org/docs/react/essentials/controls">Controls</a> to show off component functionality.</p>
-<p>When you're designing the storybook experience for a component, ask yourself the following questions:
-<ul>
-<li>Do the available stories show off all the functionality of the component?</li>
-<li>Will a developer understand how to use this component in their existing applications?</li>
-<li>Does it look good as I resize my browser?</li>
-<li>Do the available controls accurately represent what is customizable about the component?</li>
-<li>Do I have controls that would be better to hide, as they're not relevant to the basics of illustrating how the component works? (BEM props are often representative of this.)</li>
-</ul>
+                <p>nice tests
 </p>
             </td>
         </tr>
