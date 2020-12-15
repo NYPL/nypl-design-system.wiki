@@ -83,8 +83,22 @@ CheckboxWithLongLabel.args = {
 };</code></pre>
             </td>
             <td>
-                <p>content</p>
+                <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/checkbox--basic-checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
+<p>Like the component file itself, this also uses the <pre>.tsx</pre> file extension. You'll learn more about this in the <pre><code>Checkbox.tsx</code></pre> table below.</p>
+<p>Storybook has great documentation if you've never used it before. <a href="https://storybook.js.org/">Check out their documentation here.</a></p>
+<p>An important note for how <em>we</em> use Storybook is that we are on Storybook 6, which supports <a href="https://storybook.js.org/docs/react/essentials/controls">Controls</a>.</p>
+<p>When you're designing the storybook experience for a component, ask yourself the following questions:
+<ul>
+<li>Do the available stories show off all the functionality of the component?</li>
+<li>Will a developer understand how to use this component in their existing applications?</li>
+<li>Does it look good as I resize my browser?</li>
+<li>Do the available controls accurately represent what is customizable about the component?</li>
+<li>Do I have controls that would be better to hide, as they're not relevant to the basics of illustrating how the component works? (BEM props are often representative of this.)</li>
+</ul>
+</p>
             </td>
         </tr>
     </tbody>
 </table>
+
+Typescript is a superset of JavaScript—it's like writing JavaScript as you're used to, but with stricter rules. 
