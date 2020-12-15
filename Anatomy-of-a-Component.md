@@ -22,7 +22,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
 <pre><code>.checkbox {
     align-items: baseline;
     display: flex;
- 
+&#32;
     &__input {
         @include space-inline-xs;
     }
