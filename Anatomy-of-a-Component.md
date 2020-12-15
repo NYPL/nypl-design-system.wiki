@@ -36,3 +36,55 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
         </tr>
     </tbody>
 </table>
+
+<table>
+    <thead>
+        <tr>
+            <th><code>Checkbox.stories.tsx</code></th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+<pre><code>
+import * as React from "react";
+&#32;
+import Checkbox, { CheckboxProps } from "./Checkbox";
+import { Story } from "@storybook/react/types-6-0";
+&#32;
+export default {
+    title: "Checkbox",
+    component: Checkbox,
+};
+&#32;
+const Template: Story<CheckboxProps> = (args) => <Checkbox {...args} />;
+&#32;
+export const BasicCheckbox = Template.bind({});
+BasicCheckbox.args = {
+    checkboxId: "checkbox",
+    isSelected: false,
+    labelOptions: {
+        id: "label",
+        labelContent: <>Label Text</>,
+    },
+    onChange: () => {},
+};
+&#32;
+export const CheckboxWithLongLabel = Template.bind({});
+CheckboxWithLongLabel.args = {
+    checkboxId: "checkbox2",
+    isSelected: true,
+    labelOptions: {
+        id: "label",
+        labelContent: <>This is a long label but just another example</>,
+    },
+    onChange: () => {},
+};</code></pre>
+            </td>
+            <td>
+                <p>content</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
