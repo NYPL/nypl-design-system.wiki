@@ -9,13 +9,31 @@ Occasionally, you will see a folder that doesn't contain a `[component].tsx` fil
 
 For the purposes of this documentation we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/checkbox--basic-checkbox) component. Please note that what's in `development` may differ from the examples here.
 
-| `_Checkbox.scss`                  | Description                                                                                    |
-| --------------------------------- | ---------------------------------------------------------------------------------------------- |
-| .checkbox {                       | All components are written to be mobile-first. Our linter organizes properties alphabetically. |
-|   align-items: baseline;          |                                                                                                |
-|   display: flex;                  | Classnames are kept simple and are normally the name of the component.                         |
-|                                   |                                                                                                |
-|   &__input {                      | We use [BEM](http://getbem.com/introduction/) to style blocks within a component.              |
-|       @include space-inline-xs;   | We also use variables for spacing, typography, breakpoints, and colors.                        |
-|   }                               | [Find those here.](https://github.com/NYPL/nypl-design-system/tree/development/src/styles)     |
-|}                                  |                                                                                                |
+<table>
+    <thead>
+        <tr>
+            <th>`_Checkbox.scss`</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+```.checkbox {
+    align-items: baseline;
+    display: flex;
+
+    &__input {
+        @include space-inline-xs;
+    }
+}
+```
+            </td>
+            <td>
+                <p>All components are written to be mobile-first. Our linter organizes properties alphabetically.</p>
+                <p>Classnames are kept simple and are normally the name of the component.</p>
+                <p>We use [BEM](http://getbem.com/introduction/) to style blocks within a component. <br>We also use variables for spacing, typography, breakpoints, and colors.<br>[Find those here.](https://github.com/NYPL/nypl-design-system/tree/development/src/styles)</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
