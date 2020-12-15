@@ -29,7 +29,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
 }</code></pre>
             </td>
             <td>
-                <p>All components are written to be mobile-first. Our linter organizes properties alphabetically.</p>
+                <p>All components are written to be mobile-first. Our linter organizes properties alphabetically. As a general rule, you want components to be full-width, allowing them to flow into whatever size container they're given.</p>
                 <p>Classnames are kept simple and are normally the name of the component.</p>
                 <p>We use <a href="http://getbem.com/introduction/">BEM</a> to style blocks within a component. <br>We also use variables for spacing, typography, breakpoints, and colors.<br><a href="https://github.com/NYPL/nypl-design-system/tree/development/src/styles">Find those here.</a></p>
             </td>
