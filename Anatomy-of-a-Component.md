@@ -125,27 +125,6 @@ describe("Checkbox Test", () => {
         );
         expect(container.exists("#checkbox")).to.equal(true);
     });
-&#32;
-    it("Updates its check value based on the `isSelected` prop", () => {
-        let callback = stub();
-&#32;
-        const container = Enzyme.mount(
-            <Checkbox
-                checkboxId="checkbox"
-                labelOptions={{
-                    id: "label",
-                    labelContent: <>Label Text</>,
-                }}
-                onChange={callback}
-            />
-        );
-&#32;
-        // `false` by default.
-        expect(container.find("input").prop("defaultChecked")).to.equal(false);
-&#32;
-        container.setProps({ isSelected: true });
-        expect(container.find("input").prop("defaultChecked")).to.equal(true);
-    });
 ...</code></pre>
             </td>
             <td>
