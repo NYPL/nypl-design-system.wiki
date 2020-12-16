@@ -100,9 +100,7 @@ BasicCheckbox.args = {
     <tbody>
         <tr>
             <td>
-<pre><code>
-import * as React from "react";
-&#32;
+<pre><code>import * as React from "react";
 import { expect } from "chai";
 import { stub } from "sinon";
 import * as Enzyme from "enzyme";
@@ -151,8 +149,13 @@ describe("Checkbox Test", () => {
 ...</code></pre>
             </td>
             <td>
-                <p>nice tests
-</p>
+                <p>Unit tests describe how a component should act in different situations. We use <a href="https://enzymejs.github.io/enzyme/">Enzyme</a> to do this.</p>
+                <p>Here are some good things to try and test for:
+                <ul>
+                    <li>Does the component error in certain situations? Make sure there's a test for that situation. Same goes for warnings.</li>
+                    <li>Should it have certain properties in the browser? It's good to check that they're rendering as expected.</li>
+                    <li>Does a prop change based on a user action? It's good to check that this is updating as expected.</li>
+                </ul>
             </td>
         </tr>
     </tbody>
