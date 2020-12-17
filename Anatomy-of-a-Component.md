@@ -190,7 +190,8 @@ let Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
                     ref={ref}
                     {...attributes}
                 >&lt;/input>
-                &lt;Label htmlFor={checkboxId} id={labelOptions.id}>
+                &lt;Label htmlFor={checkboxId} 
+                  id={labelOptions.id}>
                     {labelOptions.labelContent}
                 &lt;/Label>
             &lt;/div>
