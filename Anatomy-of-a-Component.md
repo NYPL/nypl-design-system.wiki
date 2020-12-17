@@ -177,7 +177,8 @@ let Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
 &#32;
         const baseClass = "checkbox";
         return (
-            &lt;div className={bem(baseClass, modifiers, blockName, [className])}>
+            &lt;div className={bem(baseClass, 
+            modifiers, blockName, [className])}>
                 &lt;input
                     id={checkboxId}
                     name={name}
