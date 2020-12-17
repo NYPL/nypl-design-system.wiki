@@ -40,13 +40,13 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
 <table>
     <thead>
         <tr>
-            <th><code>Checkbox.stories.tsx</code></th>
+            <th max-width="50%"><code>Checkbox.stories.tsx</code></th>
             <th>Description</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td max-width="50%">
+            <td>
 <pre><code>
 import * as React from "react";
 &#32;
