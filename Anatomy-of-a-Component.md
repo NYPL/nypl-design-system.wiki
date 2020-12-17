@@ -149,7 +149,7 @@ describe("Checkbox Test", () => {
     </thead>
     <tbody>
         <tr>
-            <td>
+            <td colspan="2">
 <pre><code>import * as React from "react";
 import bem from "../../utils/bem";
 import Label, { LabelOptions } from "../Label/Label";
@@ -201,7 +201,9 @@ export default Checkbox;</code></pre>
             </td>
             <td>
                 <p><a href="https://www.typescriptlang.org/">Typescript</a> is a superset of JavaScript—it's like writing JavaScript as you're used to, but with stricter rules. We use it in the design system to enforce type safety. The <a href="https://docs.google.com/document/d/1AAvpVZHlK9pkOSzNX20FQ1Ygcch2jjJaIrlh8rZ-esM/edit#heading=h.fprncae32umn">architecture doc</a> explains further, but here we'll go into some practicals for using it.</p>
-                <p>Components should define the props they can receive. Here, we both define them and the acceptable types they can receive for that prop, such as <code>string</code>, <code>boolean</code>, etc. If you want to know more about different propTypes, there's a <a href="https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples">useful guide here</a>.</p>
+                <p>Components should define the props they can receive. Here, we both define them and the acceptable types they can receive for that prop, such as <code>string</code>, <code>boolean</code>, etc. If you want to know more about different propTypes, there's a <a href="https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples">useful guide here</a>. The comments attached to each propType build out the table in the Docs tab of Storybook, and are used to build the controls panel underneath each story.</p>
+                <p>Components are built functionally with rare exception. This is because it is generally better for the library and better for the applications that consume it if state is housed in the application code instead of the react library. <code>Checkbox<code> here is built functionally, but you can also check out <code><a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Card/Card.tsx#L23">Card</a></code>, <code><a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Image/Image.tsx#L24">Image</a></code>, or <code><a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/List/List.tsx#L18">List</a></code> for more examples of functional components.</p>
+                <p></p>
             </td>
         </tr>
     </tbody>
