@@ -40,7 +40,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
 <table>
     <thead>
         <tr>
-            <th max-width="50%"><code>Checkbox.stories.tsx</code></th>
+            <th style="max-width: 50%;"><code>Checkbox.stories.tsx</code></th>
             <th>Description</th>
         </tr>
     </thead>
