@@ -203,7 +203,13 @@ export default Checkbox;</code></pre>
                 <p><a href="https://www.typescriptlang.org/">Typescript</a> is a superset of JavaScript—it's like writing JavaScript as you're used to, but with stricter rules. We use it in the design system to enforce type safety. The <a href="https://docs.google.com/document/d/1AAvpVZHlK9pkOSzNX20FQ1Ygcch2jjJaIrlh8rZ-esM/edit#heading=h.fprncae32umn">architecture doc</a> explains further, but here we'll go into some practicals for using it.</p>
                 <p>Components should define the props they can receive. Here, we both define them and the acceptable types they can receive for that prop, such as <code>string</code>, <code>boolean</code>, etc. If you want to know more about different propTypes, there's a <a href="https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples">useful guide here</a>. The comments attached to each propType build out the table in the Docs tab of Storybook, and are used to build the controls panel underneath each story.</p>
                 <p>Components are built functionally with rare exception. This is because it is generally better for the library and better for the applications that consume it if state is housed in the application code instead of the react library. <code>Checkbox</code> here is built functionally, but you can also check out <code><a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Card/Card.tsx#L23">Card</a></code>, <code><a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Image/Image.tsx#L24">Image</a></code>, or <code><a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/List/List.tsx#L18">List</a></code> for more examples of functional components.</p>
-                <p>alskdjflk</p>
+                <p>Functional components just return the markup that make up the component. We have a helper function called <code>bem()</code> to create the long bem class names. Like with testing, this is a good place to think about a few things such as:
+                <ul>
+                    <li>Should the component error if it receives one prop but not the other? This is where you should throw it. (Same for warnings.)</li>
+                    <li>Does the component naturally have a subcomponent (such as how a <code>SearchBar</code> has a <code>Button</code> in it)? Import it and use it—don't reinvent the wheel when other components that are already built are at your disposal.</li>
+                    <li>Do the <a href="http://themetronome.co/">product requirements</a> specify a component needing <code>aria-</code> attributes in certain scenarios and in a particular mapping? This is a good place to build those into the components if it makes sense.</li>
+                </ul>
+                </p>
             </td>
         </tr>
     </tbody>
