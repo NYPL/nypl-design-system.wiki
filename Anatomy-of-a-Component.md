@@ -18,7 +18,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
     </thead>
     <tbody>
         <tr>
-            <td>
+            <td width="50%">
 <pre><code>.checkbox {
     align-items: baseline;
     display: flex;
