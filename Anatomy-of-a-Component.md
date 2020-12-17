@@ -46,7 +46,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
     </thead>
     <tbody>
         <tr>
-            <td>
+            <td width="50%">
 <pre><code>
 import * as React from "react";
 &#32;
