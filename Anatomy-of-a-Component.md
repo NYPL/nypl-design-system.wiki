@@ -182,7 +182,8 @@ let Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
                 &lt;input
                     id={checkboxId}
                     name={name}
-                    className={bem("input", [], baseClass)}
+                    className={bem("input", 
+                      [], baseClass)}
                     onChange={onChange}
                     type="checkbox"
                     aria-checked={isSelected}
