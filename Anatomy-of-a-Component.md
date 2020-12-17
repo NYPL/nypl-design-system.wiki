@@ -200,7 +200,8 @@ let Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
 export default Checkbox;</code></pre>
             </td>
             <td>
-                <p>Typescript is a superset of JavaScript—it's like writing JavaScript as you're used to, but with stricter rules.</p>
+                <p><a href="https://www.typescriptlang.org/">Typescript</a> is a superset of JavaScript—it's like writing JavaScript as you're used to, but with stricter rules. We use it in the design system to enforce type safety. The <a href="https://docs.google.com/document/d/1AAvpVZHlK9pkOSzNX20FQ1Ygcch2jjJaIrlh8rZ-esM/edit#heading=h.fprncae32umn">architecture doc</a> explains further, but here we'll go into some practicals for using it.</p>
+                <p>Components should define the props they can receive. Here, we both define them and the acceptable types they can receive for that prop, such as <code>string</code>, <code>boolean</code>, etc. If you want to know more about different propTypes, there's a <a href="https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples">useful guide here</a>.</p>
             </td>
         </tr>
     </tbody>
