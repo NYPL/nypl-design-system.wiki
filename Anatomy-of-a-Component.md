@@ -177,8 +177,8 @@ let Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
 &#32;
         const baseClass = "checkbox";
         return (
-            <div className={bem(baseClass, modifiers, blockName, [className])}>
-                <input
+            &lt;div className={bem(baseClass, modifiers, blockName, [className])}>
+                &lt;input
                     id={checkboxId}
                     name={name}
                     className={bem("input", [], baseClass)}
@@ -188,11 +188,11 @@ let Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
                     defaultChecked={isSelected}
                     ref={ref}
                     {...attributes}
-                ></input>
-                <Label htmlFor={checkboxId} id={labelOptions.id}>
+                >&lt;/input>
+                &lt;Label htmlFor={checkboxId} id={labelOptions.id}>
                     {labelOptions.labelContent}
-                </Label>
-            </div>
+                &lt;/Label>
+            &lt;/div>
         );
     }
 );
