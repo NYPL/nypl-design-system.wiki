@@ -217,5 +217,3 @@ export default Checkbox;</code></pre>
         </tr>
     </tbody>
 </table>
-
-Still have questions? Want to improve this documentation? We're available on the <a href="https://app.slack.com/client/T025G613T/CLH9PL04E">#design-system</a> slack channel.
