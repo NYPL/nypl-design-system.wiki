@@ -1,9 +1,10 @@
 This page outlines how to set up VSCode for linting and auto-fixing.  
 Note: It is not necessary to use VSCode to develop in Design System.  However, many members of the team use it, and it may make your life easier.  
 
-1.  Install the [ESLint ](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) extension
-2.  Install the [Prettier ](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) extension
-3. If you would like these to automatically format on save, you can configure this by going to your [Settings File](https://code.visualstudio.com/docs/getstarted/settings) and configuring via the documentation in the extensions page.  However, if you want a jumping off point, this is what mine (Crystal) looks like:  
+1.  Install the [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) extension
+2.  Install the [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) extension
+3. Install the [StyleLint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint) extension
+3. If you would like these to automatically format on save, you can configure this by going to your [Settings File](https://code.visualstudio.com/docs/getstarted/settings) and configuring via the documentation in the extensions page. Here's a jumping off point:
 
 ```
 {
