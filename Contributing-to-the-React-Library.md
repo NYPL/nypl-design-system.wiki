@@ -7,7 +7,9 @@ To get a PR accepted, PR MUST:
 - Be created from the `development` branch.
 - Pass the CI Build (test locally with `npm test`)
 - Include a CHANGELOG description of the relevant changes if it includes changes within `src/`
-- Link to any relevant issues and include a link to Storybook (grab the multidev link by clicking "Details" in the CI build for Netlify)
+- Link to any relevant issues
+- Include a link to Storybook. Grab the multidev link by clicking "Details" in the CI build for Netlify:
+![Details link](https://p24.f4.n0.cdn.getcloudapp.com/items/xQuYk1x2/057117ea-ab62-4a61-a606-406983247a9a.png?source=viewer&v=482ccbfd9b85bf1530d6824c475f4457)
 - Should match requirements specified in the [design documentation](http://themetronome.co/) for the component
 
 To get a PR accepted, PR SHOULD:
