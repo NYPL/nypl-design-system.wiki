@@ -31,6 +31,7 @@ All code reviews must be approved by at least 1 maintainer. As a contributor, pl
 
 **Maintainers:**
 - Helen V. Holmes ([scooooooooby](https://github.com/scooooooooby))
+- Michael Kaplan ([kaplanmichael](http://github.com/kaplanmichael))
 - Crystal Ngai ([hokei](http://github.com/hokei))
 
 ## What do I do after an approval?
