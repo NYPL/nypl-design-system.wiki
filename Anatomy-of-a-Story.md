@@ -36,6 +36,8 @@ When writing a story, we want to include a structure that consists of but is not
 
 Comments added to show the structure described above.
 
+`Button.stories.mdx`
+
 ```jsx
 import { ... } from "@storybook/addon-docs/blocks";
 // ...other necessary import statements.
