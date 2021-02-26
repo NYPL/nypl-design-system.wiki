@@ -1,4 +1,3 @@
-1. We purpose a squash-merge before you merge new code to development with the Jira ticket reference in the commit message.
 1. Ensure `CHANGELOG`, `package.json` and `package-lock.json` have the appropriate semver numbers in the `development` branch. Bump the `package` files with `npm version [<newversion> | major | minor | patch | build]`.
 1. Make a PR from `development` to `release` and request appropriate reviewers. Title the PR "release vX.X.X".
 1. Once the PR is approved, merge it with the **release notes in the commit description**.
