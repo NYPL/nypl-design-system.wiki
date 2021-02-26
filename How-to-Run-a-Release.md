@@ -1,4 +1,5 @@
-1. Ensure `CHANGELOG`, `package.json` and `package-lock.json` have the appropriate semver numbers in the `development` branch. Bump the `package` files with `npm version [<newversion> | major | minor | patch | build]`.
+1. Choose a semver number for the release you will be doing, and run `npm version [<newversion> | major | minor | patch | build]` from the command prompt.  This will automatically update `package.json`, and `package-lock.json` to the correct version number.
+1. Edit the CHANGELOG so that all of the changes included in the release fall within a section named with the release number from step 1. Ensure that any breaking changes are listed in a "breaking changes" subsection.
 1. Make a PR from `development` to `release` and request appropriate reviewers. Title the PR "release vX.X.X".
 1. Once the PR is approved, merge it with the **release notes in the commit description**.
 1. Github Actions will create a git tag and release for this version automatically with the commit description as the release and tag body. You may optionally edit this on the Github releases page. 
