@@ -35,12 +35,14 @@ All code reviews MUST be approved by at least 1 maintainer. As a contributor, pl
 - Michael Kaplan ([kaplanmichael](http://github.com/kaplanmichael))
 
 ## What do I do after an approval?
-Congrats on your approval! Merge into `development`, please. You may be asked by a maintainer to run a release. Those instructions can be found [here](https://github.com/NYPL/nypl-design-system/wiki/How-to-Run-a-Release).
+Congrats on your approval! To move forward, your code MUST now be merged into `development`. 
+
+Once your PR has been merged, you may be asked by a maintainer to run a release. Those instructions can be found [here](https://github.com/NYPL/nypl-design-system/wiki/How-to-Run-a-Release).
 
 ### Storybook
-There should be no need to run the static Storybook instances. If the static Storybook npm script is run, make sure to not commit the `storybook/storybook-static` directory.
+Running the static Storybook instance is OPTIONAL and should not be necessary. When changes are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. 
 
-When change are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. If this needs to be tested locally, run `npm run storybook:static` and then view the `storybook/index.html` file in a browser. No server needs to be running since this is a static web site.
+If your changes need to be tested locally, run `npm run storybook:static` and then view the `storybook/index.html` file in a browser. No server needs to be running since this is a static web site. If you do run the static Storybook `npm` script, make sure to not commit the `storybook/storybook-static` directory.
 
 ## Need help?
 Are you stuck or unsure how to make some of these things work?  Publish a draft PR and we can provide pointers.  Would you like extra clarification with some of these concepts?  The [Design System slack channel](https://app.slack.com/client/T025G613T/CLH9PL04E) has a bunch of people who want to help.
