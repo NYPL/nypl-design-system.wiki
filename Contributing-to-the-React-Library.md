@@ -2,28 +2,28 @@
 This project uses [Prettier](https://github.com/prettier/prettier-vscode) and [Stylelint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint) for linting.
 
 ## PRs
-To get a PR accepted, PR MUST:
+In order to be accepted, a PR:
 
-- Be created from the `development` branch.
-- Pass the CI Build (test locally with `npm test`)
-- Include a CHANGELOG description of the relevant changes if it includes changes within `src/`
-- Link to any relevant issues
-- Include a link to Storybook. Grab the multidev link by clicking "Details" in the CI build for Netlify:
+- MUST be created from the `development` branch
+- MUST pass the CI Build (test locally with `npm test`)
+- MUST include a CHANGELOG description of the relevant changes if it includes changes within `src/`
+- MUST link to any relevant issues
+- MUST include a link to Storybook – grab the multidev link by clicking "Details" in the CI build for Netlify:
 ![Details link](https://p24.f4.n0.cdn.getcloudapp.com/items/xQuYk1x2/057117ea-ab62-4a61-a606-406983247a9a.png?source=viewer&v=482ccbfd9b85bf1530d6824c475f4457)
-- Match requirements specified in the [design documentation](http://themetronome.co/) for the component
-- Add the component to the `index.ts` export
+- MUST match requirements specified in the [design documentation](http://themetronome.co/) for the component
+- MUST add the component to the `index.ts` export
 
-To get a PR accepted, PR SHOULD:
+Additionally, a PR:
 
-- Pass code requirements (compile)
-- Follow the naming conventions set up in in the library
-- Have all propTypes declared. Not familiar with Typescript and propTypes? Check out [this cheatsheet](https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples).
-- Have stories that show the full functionality of the component in different states (e.g., minimum amount of props, maximum amount of props)
-- Have tests that cover any added functionality
-- Not break the test suite in any other way (`npm run test`)
-- Contain components that are responsive, accessible, and mobile-first
-- Contain functional components (i.e., stateless) _if possible for the component_. Not sure what that means? Check out [Twilio's guide to functional components](https://www.twilio.com/blog/react-choose-functional-components).
-- Stories with controls to show off the use of the component. [See Storybook's guide to controls here.](https://storybook.js.org/docs/react/essentials/controls)
+- SHOULD pass code requirements (compile)
+- SHOULD follow the naming conventions set up in in the library
+- SHOULD have all propTypes declared. (Not familiar with Typescript and propTypes? Check out [this cheatsheet](https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples).)
+- SHOULD have stories that show the full functionality of the component in different states (e.g., minimum amount of props, maximum amount of props)
+- SHOULD have tests that cover any added functionality
+- SHOULD contain components that are responsive, accessible, and mobile-first
+- SHOULD contain functional components (i.e., stateless) _if possible for the component_. Not sure what that means? Check out [Twilio's guide to functional components](https://www.twilio.com/blog/react-choose-functional-components).
+- SHOULD include stories with controls to show off the use of the component – [See Storybook's guide to controls here.](https://storybook.js.org/docs/react/essentials/controls)
+- SHOULD NOT break the test suite in any other way (`npm run test`)
 
 This is our list of [good first tickets](https://github.com/NYPL/nypl-design-system/issues?q=is%3Aissue+is%3Aopen+label%3A%22Good+First+Ticket%22).
 
