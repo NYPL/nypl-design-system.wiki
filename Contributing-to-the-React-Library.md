@@ -28,9 +28,10 @@ To get a PR accepted, PR SHOULD:
 This is our list of [good first tickets](https://github.com/NYPL/nypl-design-system/issues?q=is%3Aissue+is%3Aopen+label%3A%22Good+First+Ticket%22).
 
 ## Who does approvals?
-All code reviews must be approved by at least 1 maintainer. As a contributor, please stay on top of re-requesting reviews from your reviewers!
+All code reviews MUST be approved by at least 1 maintainer. As a contributor, please stay on top of re-requesting reviews from your reviewers!
 
 **Maintainer:**
+- Marty Brutvan ([bigfishdesign13](http://github.com/bigfishdesign13))
 - Michael Kaplan ([kaplanmichael](http://github.com/kaplanmichael))
 
 ## What do I do after an approval?
