@@ -42,7 +42,7 @@ Once your PR has been merged, you may be asked by a maintainer to run a release.
 ### Storybook
 Running the static Storybook instance is OPTIONAL and should not be necessary. When changes are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. 
 
-If your changes need to be tested locally, run `npm run storybook:static` and then view the `storybook/index.html` file in a browser. No server needs to be running since this is a static web site. If you do run the static Storybook `npm` script, make sure to not commit the `storybook/storybook-static` directory.
+If you need to test the static build locally, run `npm run storybook:static` and then view the `storybook/index.html` file in a browser. No server needs to be running since this is a static web site. If you do run the static Storybook `npm` script, make sure to not commit the `storybook/storybook-static` directory.
 
 ## Need help?
 Are you stuck or unsure how to make some of these things work?  Publish a draft PR and we can provide pointers.  Would you like extra clarification with some of these concepts?  The [Design System slack channel](https://app.slack.com/client/T025G613T/CLH9PL04E) has a bunch of people who want to help.
