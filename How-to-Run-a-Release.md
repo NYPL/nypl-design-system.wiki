@@ -9,3 +9,18 @@
 1. Github Actions will create a git tag and release for this version automatically with the commit description as the release and tag body. You may optionally edit this on the Github releases page. 
 
 1. Github Actions will publish the release to npm. You should can make sure the workflow has completed on the "Actions" tab, and then double check it was published successfully on [our package page](https://www.npmjs.com/package/@nypl/design-system-react-components).
+
+### Announce the Release
+
+Once the release has been completed, announce the release in the #design-system Slack channel using the following format:
+
+>@channel The NYPL Design System React Library has been upgraded from #.#.# to #.#.#. The CHANGELOG can be viewed here:
+>
+>https://github.com/NYPL/nypl-design-system/blob/development/CHANGELOG.md
+
+When new components are added to the React Library, also include the following with the Slack announcement:
+
+>New components included in this release:
+>- [component1]
+>- [component2]
+>- etc.
