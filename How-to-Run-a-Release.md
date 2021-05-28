@@ -1,10 +1,16 @@
-1. Switch to the `development` branch and pull the latest code.  Choose a semver number for the release you will be doing, and run `npm version [<newversion> | major | minor | patch | build]` from the command prompt.  This will automatically update `package.json`, and `package-lock.json` to the correct version number.
+1. Switch to the `development` branch and pull the latest code.  Choose a semver number for the release and create a new branch using the following naming convention: `release-x.x.x`.  Make sure to use the new release number in the branch name.
+
+1. Switch to the new release prep branch and run `npm version [<newversion> | major | minor | patch | build]` from the command prompt.  Assuming you select the correct `newversion` value, this will automatically update `package.json` and `package-lock.json` to the correct version number.
 
 1. Edit the CHANGELOG so that all of the changes included in the release fall within a section named with the release number from step 1. Ensure that any breaking changes are listed in a "breaking changes" subsection. Commit and push the changes you just made.
 
+1. Make a PR from the release prep branch to `development` and request appropriate reviewers. Title the PR "prep for release vX.X.X".
+
+1. Once the PR is approved, merge it into `development`.
+
 1. Make a PR from `development` to `release` and request appropriate reviewers. Title the PR "release vX.X.X".
 
-1. Once the PR is approved, merge it.  **Be sure to paste the relevant section of the CHANGELOG into the commit description**.
+1. Once the PR is approved, merge it into `release`.  **Be sure to paste the relevant section of the CHANGELOG into the commit description**.
 
 1. Github Actions will create a git tag and release for this version automatically with the commit description as the release and tag body. You may optionally edit this on the Github releases page. 
 
