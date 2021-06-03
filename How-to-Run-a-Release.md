@@ -1,3 +1,9 @@
+## Schedule
+
+A scheduled release for the NYPL Design System React Library will be completed bi-weekly on Thursday mornings.  This schedule is in alignment with the Design System 2-week development sprint cycles.
+
+## Process
+
 1. Switch to the `development` branch and pull the latest code.  Choose a semver number for the release and create a new branch using the following naming convention: `release-x.x.x`.  Make sure to use the new release number in the branch name.
 
 1. Switch to the new release prep branch and run `npm version [<newversion> | major | minor | patch | build]` from the command prompt.  Assuming you select the correct `newversion` value, this will automatically update `package.json` and `package-lock.json` to the correct version number.
