@@ -16,7 +16,7 @@ A scheduled release for the NYPL Design System React Library will be completed b
 
 1. Make a PR from `development` to `release` and request appropriate reviewers. Title the PR "release vX.X.X".
 
-1. Once the PR is approved, merge it into `release`.  **Be sure to paste the relevant section of the CHANGELOG into the commit description**.
+1. Once the PR is approved, merge it into `release`.  **Be sure to paste the release notes from the CHANGELOG into the merge comment/description**.
 
 1. Github Actions will create a git tag and release for this version automatically with the commit description as the release and tag body. You may optionally edit this on the Github releases page. 
 
