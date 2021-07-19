@@ -1,13 +1,14 @@
 If you navigate to `src/components/` and then into any of the component folders, you'll see that components are made up of the following:
 
 1. **A `.scss` file.** This styles the component.
-2. **A `.stories` file.** This shows off the component in [Storybook](http://storybook.js.org/), our component viewer.
-3. **A `.test.tsx` file.** This unit tests the component.
+2. **A `.stories.mdx` file, a `.stories.tsx` file, or both in some cases.** These files shows off the component in [Storybook](http://storybook.js.org/), our component viewer.
+3. **A `.test.tsx` file.** This file contains unit tests for the component.
 4. **A `.tsx` file.** This is the component.
+5. **A `*Types.tsx` file.** Some components export Typescript `enums` and `types` used for props.
 
-Occasionally, you will see a folder that doesn't contain a `[component].tsx` file. This sometimes happens when it's determined that there isn't any logic a component needs beyond a simple `div`, but we still want to ship styles for it.
+Occasionally, you will see a folder that doesn't contain a `[component].tsx` file. This sometimes happens when it's determined that there isn't any logic a component needs beyond a simple `div` element, but we still want to ship styles for it.
 
-For the purposes of this documentation we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/checkbox--basic-checkbox) component. Please note that what's in `development` may differ from the examples here.
+For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/form-elements-checkbox--checkbox) component. Please note that what's in `development` may differ from the examples here.
 
 <table>
     <thead>
@@ -19,13 +20,24 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
     <tbody>
         <tr>
             <td width="50%">
-<pre><code>.checkbox {
-    align-items: baseline;
-    display: flex;
+<pre><code>$checkbox-size: to-rem(22px);
+$checkmark-color: $focus;
+$checkmark-color-error: $error;
+$checkmark-color-disabled: $gray-dark;
 &#32;
-    &__input {
-        @include space-inline-xs;
-    }
+.input {
+  &__checkbox {
+    -webkit-appearance: none;
+    border: 2px solid $black;
+    border-radius: 3px;
+    display: inline-block;
+    height: $checkbox-size;
+    outline: none;
+    position: relative;
+    vertical-align: middle;
+    width: $checkbox-size;
+    // ...
+  }
 }</code></pre>
             </td>
             <td>
@@ -40,7 +52,7 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
 <table>
     <thead>
         <tr>
-            <th><code>Checkbox.stories.tsx</code></th>
+            <th><code>Checkbox.stories.mdx</code></th>
             <th>Description</th>
         </tr>
     </thead>
@@ -48,32 +60,51 @@ For the purposes of this documentation we'll be walking through the [`Checkbox`]
         <tr>
             <td>
 <pre><code>
-import * as React from "react";
+import { .. } from "@storybook/addon-docs/blocks";
+import { withDesign } from "storybook-addon-designs";
+import { getCategory } from "../../utils/componentCategories";
+import Checkbox from "./Checkbox";
+import { onChangeDefault } from "./Checkbox";
 &#32;
-import Checkbox, { CheckboxProps } from "./Checkbox";
-import { Story } from "@storybook/react/types-6-0";
-&#32;
-export default {
-    title: "Checkbox",
-    component: Checkbox,
-};
-&#32;
-const Template: Story<CheckboxProps> = (args) => <Checkbox {...args} />;
-&#32;
-export const BasicCheckbox = Template.bind({});
-BasicCheckbox.args = {
-    checkboxId: "checkbox",
-    isSelected: false,
-    labelOptions: {
-        id: "label",
-        labelContent: <>Label Text</>,
+<Meta
+  title={getCategory("Checkbox")}
+  component={Checkbox}
+  decorators={[withDesign]}
+  parameters={{
+    design: {
+      type: "figma",
+      url:
+        "https://www.figma.com/file/qShodlfNCJHb8n03IFyApM/Main?node-id=11895%3A658",
     },
-    onChange: () => {},
-};</code></pre>
+  }}
+  argTypes={{
+    onChange: { table: { disable: true } },
+    checked: { table: { disable: true } },
+  }}
+/>
+&#32;
+# Checkbox
+&#32;
+<Description of={Checkbox} />
+&#32;
+This component renders a Checkbox button form element. See below for configuration information. Note that the `id` property, while optional, will cause an accessibility violation if none is present.
+&#32;
+<Preview withToolbar>
+  <Story
+    name="Checkbox"
+    args={{
+      labelText: "Test Label",
+      showLabel: true,
+      id: "test_id",
+    }}
+  >
+    {args => <Checkbox {...args} />}
+  </Story>
+</Preview></code></pre>
             </td>
             <td>
-                <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/checkbox--basic-checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
-<p>Like the component file itself, this also uses the <code>.tsx</code> file extension. You'll learn more about this in the <code>Checkbox.tsx</code> table below.</p>
+                <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/form-elements-checkbox--checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
+<p>This file uses the <code>.mdx</code> file extension for the ability to use JSX and React components in markdown files.</p>
 <p>Storybook has great documentation if you've never used it before. <a href="https://storybook.js.org/">Check out their documentation here.</a></p>
 <p>We use <a href="https://storybook.js.org/docs/react/essentials/controls">Controls</a> to show off component functionality.</p>
 <p>When you're designing the storybook experience for a component, ask yourself the following questions:
@@ -102,25 +133,26 @@ BasicCheckbox.args = {
             <td>
 <pre><code>import * as React from "react";
 import { expect } from "chai";
-import { stub } from "sinon";
+import { stub, spy } from "sinon";
 import * as Enzyme from "enzyme";
 import * as React from "react";
-import * as Mocha from "mocha";
+import generateUUID from "../../helpers/generateUUID";
 &#32;
 import Checkbox from "./Checkbox";
 &#32;
 describe("Checkbox Test", () => {
     it("Renders Checkbox", () => {
-        let callback = stub();
+        let changeHandler = stub();
+        let clickHander = stub();
+        let generateUUIDSpy = spy(generateUUID);
 &#32;
         const container = Enzyme.mount(
             <Checkbox
-                checkboxId="checkbox"
-                labelOptions={{
-                    id: "label",
-                    labelContent: <>Label Text</>,
-                }}
-                onChange={callback}
+                id="inputID"
+                attributes={{ onClick: clickHander }}
+                onChange={changeHandler}
+                labelText="Test Label"
+                showLabel={false}
             />
         );
         expect(container.exists("#checkbox")).to.equal(true);
@@ -152,53 +184,83 @@ describe("Checkbox Test", () => {
             <td>
 <pre><code>import * as React from "react";
 import bem from "../../utils/bem";
-import Label, { LabelOptions } from "../Label/Label";
+import HelperErrorText from "../HelperErrorText/HelperErrorText";
+import Label from "../Label/Label";
+import generateUUID from "../../helpers/generateUUID";
 &#32;
 export interface CheckboxProps {
     ...
-    /** Unique ID used by checkbox */
-    checkboxId?: string;
+    /** The checkbox's label.  This will serve as the text content for a `<label>` element if `showlabel` is true, or an "aria-label" if `showLabel` is false. */
+    labelText: string;
     ...
 }
 &#32;
-let Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
-    (props, ref?) => {
-        const {
-            name,
-            attributes,
-            modifiers = [],
-            className,
-            blockName = "",
-            checkboxId,
-            labelOptions,
-            isSelected = false,
-            onChange,
-        } = props;
+const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
+  (props, ref?) => {
+    const {
+      checked,
+      className,
+      disabled,
+      errored,
+      errorText,
+      helperText,
+      id,
+      labelText,
+      name,
+      showLabel,
+      value,
+    } = props;
 &#32;
-        const baseClass = "checkbox";
-        return (
-            &lt;div className={bem(baseClass, 
-            modifiers, blockName, [className])}>
-                &lt;input
-                    id={checkboxId}
-                    name={name}
-                    className={bem("input", 
-                      [], baseClass)}
-                    onChange={onChange}
-                    type="checkbox"
-                    aria-checked={isSelected}
-                    defaultChecked={isSelected}
-                    ref={ref}
-                    {...attributes}
-                >&lt;/input>
-                &lt;Label htmlFor={checkboxId} 
-                  id={labelOptions.id}>
-                    {labelOptions.labelContent}
-                &lt;/Label>
-            &lt;/div>
-        );
+    const attributes = props.attributes || {};
+    const modifiers = props.modifiers ? props.modifiers : [];
+    const checkboxID = id || generateUUID();
+    const onChange = props.onChange || onChangeDefault;
+    const footnote = errored ? errorText : helperText;
+&#32;
+    if (!showLabel) {
+      attributes["aria-label"] =
+        labelText && footnote ? `${labelText} - ${footnote}` : labelText;
+    } else {
+      if (footnote) attributes["aria-describedby"] = `${checkboxID}-helperText`;
     }
+    if (errored) {
+      modifiers.push("error");
+    }
+&#32;
+    return (
+      <>
+        <input
+          {...(checked !== undefined
+            ? {
+                checked: checked,
+                onChange: onChange,
+              }
+            : {
+                defaultChecked: false,
+              })}
+          className={bem("checkbox", modifiers, "input", [className])}
+          disabled={disabled}
+          id={checkboxID}
+          name={name || "default"}
+          ref={ref}
+          type="checkbox"
+          value={value}
+          {...attributes}
+        />
+        {labelText && showLabel && (
+          <Label htmlFor={checkboxID}>{labelText}</Label>
+        )}
+        {footnote && showLabel && (
+          <HelperErrorText isError={errored} id={id + `-helperText`}>
+            {footnote}
+          </HelperErrorText>
+        )}
+      </>
+    );
+  }
 );
+&#32;
+Checkbox.displayName = "Checkbox";
 &#32;
 export default Checkbox;</code></pre>
             </td>
