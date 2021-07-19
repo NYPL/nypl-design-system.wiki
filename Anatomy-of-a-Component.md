@@ -61,43 +61,42 @@ $checkmark-color-disabled: $gray-dark;
             <td>
 <pre><code>import { ... } from "@storybook/addon-docs/blocks";
 import { withDesign } from "storybook-addon-designs";
-import { getCategory } from "../../utils/componentCategories";
 import Checkbox from "./Checkbox";
 import { onChangeDefault } from "./Checkbox";
 &#32;
 &#60;Meta
-  title={getCategory("Checkbox")}
+  title={"Checkbox"}
   component={Checkbox}
   decorators={[withDesign]}
   parameters={{
     design: {
       type: "figma",
       url:
-        "https://www.figma.com/file/qShodlfNCJHb8n03IFyApM/Main?node-id=11895%3A658",
+        "https://www.figma.com/file/...",
     },
   }}
   argTypes={{
     onChange: { table: { disable: true } },
     checked: { table: { disable: true } },
   }}
-/&rsaquo;
+/&#62;
 &#32;
 # Checkbox
 &#32;
-&lsaquo;Description of={Checkbox} /&rsaquo;
+&#60;Description of={Checkbox} /&#62;
 &#32;
-Preview withToolbar&rsaquo;
-  &lsaquo;Story
+&#60;Preview withToolbar&#62;
+  &#60;Story
     name="Checkbox"
     args={{
       labelText: "Test Label",
       showLabel: true,
       id: "test_id",
     }}
-  >
-    {args => &lsaquo;Checkbox {...args} /&rsaquo;}
-  &lsaquo;/Story&rsaquo;
-&lsaquo;/Preview&rsaquo;"</code></pre>
+  &#62;
+    {args => &#60;Checkbox {...args} /&#62;}
+  &#60;/Story&#62;
+&#60;/Preview&#62;</code></pre>
             </td>
             <td>
                 <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/form-elements-checkbox--checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
@@ -144,13 +143,13 @@ describe("Checkbox Test", () => {
         let generateUUIDSpy = spy(generateUUID);
 &#32;
         const container = Enzyme.mount(
-            &lsaquo;Checkbox
+            &#60;Checkbox
                 id="inputID"
                 attributes={{ onClick: clickHander }}
                 onChange={changeHandler}
                 labelText="Test Label"
                 showLabel={false}
-            /&rsaquo;
+            /&#62;
         );
         expect(container.exists("#checkbox")).to.equal(true);
     });
@@ -181,18 +180,17 @@ describe("Checkbox Test", () => {
             <td>
 <pre><code>import * as React from "react";
 import bem from "../../utils/bem";
-import HelperErrorText from "../HelperErrorText/HelperErrorText";
 import Label from "../Label/Label";
-import generateUUID from "../../helpers/generateUUID";
+// ...
 &#32;
 export interface CheckboxProps {
     ...
-    /** The checkbox's label.  This will serve as the text content for a `<label>` element if `showlabel` is true, or an "aria-label" if `showLabel` is false. */
+    /** The checkbox's label. */
     labelText: string;
     ...
 }
 &#32;
-const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
+const Checkbox = React.forwardRef&#60;HTMLInputElement, CheckboxProps&#62;(
   (props, ref?) => {
     const {
       checked,
@@ -214,19 +212,11 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     const onChange = props.onChange || onChangeDefault;
     const footnote = errored ? errorText : helperText;
 &#32;
-    if (!showLabel) {
-      attributes["aria-label"] =
-        labelText && footnote ? `${labelText} - ${footnote}` : labelText;
-    } else {
-      if (footnote) attributes["aria-describedby"] = `${checkboxID}-helperText`;
-    }
-    if (errored) {
-      modifiers.push("error");
-    }
+    // ...
 &#32;
     return (
-      &lsaquo;&rsaquo;
-        &lsaquo;input
+      &#60;&#62;
+        &#60;input
           {...(checked !== undefined
             ? {
                 checked: checked,
@@ -235,7 +225,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             : {
                 defaultChecked: false,
               })}
-          className={bem("checkbox", modifiers, "input", [className])}
+          className={...}
           disabled={disabled}
           id={checkboxID}
           name={name || "default"}
@@ -243,16 +233,16 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           type="checkbox"
           value={value}
           {...attributes}
-        /&rsaquo;
+        /&#62;
         {labelText && showLabel && (
-          &lsaquo;Label htmlFor={checkboxID}&rsaquo;{labelText}&lsaquo;/Label&rsaquo;
+          &#60;Label htmlFor={checkboxID}&#62;{labelText}&#60;/Label&#62;
         )}
         {footnote && showLabel && (
-          &lsaquo;HelperErrorText isError={errored} id={id + `-helperText`}&rsaquo;
+          &#60;HelperErrorText isError={errored} id={id + `-helperText`}&#62;
             {footnote}
-          &lsaquo;/HelperErrorText&rsaquo;
+          &#60;/HelperErrorText&#62;
         )}
-      &lsaquo;/&rsaquo;
+      &#60;/&#62;
     );
   }
 );
