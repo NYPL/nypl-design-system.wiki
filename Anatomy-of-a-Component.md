@@ -65,7 +65,7 @@ import { getCategory } from "../../utils/componentCategories";
 import Checkbox from "./Checkbox";
 import { onChangeDefault } from "./Checkbox";
 &#32;
-&lsaquo;Meta
+&#60;Meta
   title={getCategory("Checkbox")}
   component={Checkbox}
   decorators={[withDesign]}
