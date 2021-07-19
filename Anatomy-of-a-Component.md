@@ -59,8 +59,7 @@ $checkmark-color-disabled: $gray-dark;
     <tbody>
         <tr>
             <td>
-<pre><code>
-import { .. } from "@storybook/addon-docs/blocks";
+<pre><code>import { ... } from "@storybook/addon-docs/blocks";
 import { withDesign } from "storybook-addon-designs";
 import { getCategory } from "../../utils/componentCategories";
 import Checkbox from "./Checkbox";
@@ -86,8 +85,6 @@ import { onChangeDefault } from "./Checkbox";
 # Checkbox
 &#32;
 <Description of={Checkbox} />
-&#32;
-This component renders a Checkbox button form element. See below for configuration information. Note that the `id` property, while optional, will cause an accessibility violation if none is present.
 &#32;
 <Preview withToolbar>
   <Story
