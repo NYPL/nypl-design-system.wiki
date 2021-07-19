@@ -65,7 +65,7 @@ import { getCategory } from "../../utils/componentCategories";
 import Checkbox from "./Checkbox";
 import { onChangeDefault } from "./Checkbox";
 &#32;
-<Meta
+"<Meta
   title={getCategory("Checkbox")}
   component={Checkbox}
   decorators={[withDesign]}
@@ -97,7 +97,7 @@ import { onChangeDefault } from "./Checkbox";
   >
     {args => <Checkbox {...args} />}
   </Story>
-</Preview></code></pre>
+</Preview>"</code></pre>
             </td>
             <td>
                 <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/form-elements-checkbox--checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
