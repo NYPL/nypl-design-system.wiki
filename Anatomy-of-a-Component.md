@@ -65,7 +65,7 @@ import { getCategory } from "../../utils/componentCategories";
 import Checkbox from "./Checkbox";
 import { onChangeDefault } from "./Checkbox";
 &#32;
-<Meta
+&lsaquo;Meta
   title={getCategory("Checkbox")}
   component={Checkbox}
   decorators={[withDesign]}
@@ -80,14 +80,14 @@ import { onChangeDefault } from "./Checkbox";
     onChange: { table: { disable: true } },
     checked: { table: { disable: true } },
   }}
-/>
+/&rsaquo;
 &#32;
 # Checkbox
 &#32;
-<Descrip tion of={Checkbox} />
+&lsaquo;Description of={Checkbox} /&rsaquo;
 &#32;
-<Preview withToolbar>
-  <Story
+Preview withToolbar&rsaquo;
+  &lsaquo;Story
     name="Checkbox"
     args={{
       labelText: "Test Label",
@@ -95,9 +95,9 @@ import { onChangeDefault } from "./Checkbox";
       id: "test_id",
     }}
   >
-    {args => <Checkbox {...args} />}
-  </Story>
-</Preview>"</code></pre>
+    {args => &lsaquo;Checkbox {...args} /&rsaquo;}
+  &lsaquo;/Story&rsaquo;
+&lsaquo;/Preview&rsaquo;"</code></pre>
             </td>
             <td>
                 <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/form-elements-checkbox--checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
@@ -144,13 +144,13 @@ describe("Checkbox Test", () => {
         let generateUUIDSpy = spy(generateUUID);
 &#32;
         const container = Enzyme.mount(
-            <Checkbox
+            &lsaquo;Checkbox
                 id="inputID"
                 attributes={{ onClick: clickHander }}
                 onChange={changeHandler}
                 labelText="Test Label"
                 showLabel={false}
-            />
+            /&rsaquo;
         );
         expect(container.exists("#checkbox")).to.equal(true);
     });
@@ -225,8 +225,8 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     }
 &#32;
     return (
-      <>
-        <input
+      &lsaquo;&rsaquo;
+        &lsaquo;input
           {...(checked !== undefined
             ? {
                 checked: checked,
@@ -243,16 +243,16 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           type="checkbox"
           value={value}
           {...attributes}
-        />
+        /&rsaquo;
         {labelText && showLabel && (
-          <Label htmlFor={checkboxID}>{labelText}</Label>
+          &lsaquo;Label htmlFor={checkboxID}&rsaquo;{labelText}&lsaquo;/Label&rsaquo;
         )}
         {footnote && showLabel && (
-          <HelperErrorText isError={errored} id={id + `-helperText`}>
+          &lsaquo;HelperErrorText isError={errored} id={id + `-helperText`}&rsaquo;
             {footnote}
-          </HelperErrorText>
+          &lsaquo;/HelperErrorText&rsaquo;
         )}
-      </>
+      &lsaquo;/&rsaquo;
     );
   }
 );
