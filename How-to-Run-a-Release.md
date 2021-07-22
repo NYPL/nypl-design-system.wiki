@@ -29,10 +29,8 @@ Once the release has been completed, announce the release in the #design-system 
 >@channel #release<br>
 >The NYPL Design System React Library has been upgraded from #.#.# to #.#.#. The CHANGELOG can be viewed here:<br>
 >https://github.com/NYPL/nypl-design-system/blob/development/CHANGELOG.md
-
-When new components are added to the React Library, also include the following with the Slack announcement:
-
->New components included in this release:
+>
+>Notable in this release:
 >- [component1]
 >- [component2]
 >- etc.
