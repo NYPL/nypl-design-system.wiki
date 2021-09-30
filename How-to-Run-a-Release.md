@@ -10,11 +10,11 @@ A scheduled release for the NYPL Design System React Library will be completed b
 
 1. Edit the CHANGELOG so that all of the changes included in the release fall within a section named with the release number from step 1. Ensure that any breaking changes are listed in a "breaking changes" subsection. Commit and push the changes you just made.
 
-1. Make a PR from the release prep branch to `development` and request appropriate reviewers. Title the PR "prep for release vX.X.X".
+1. Make a PR from the release prep branch to `development` and request appropriate reviewers. Title the PR "Prep for Release vX.X.X".
 
 1. Once the PR is approved, merge it into `development`.
 
-1. Make a PR from `development` to `release` and request appropriate reviewers. Title the PR "release vX.X.X".
+1. Make a PR from `development` to `release` and request appropriate reviewers. Title the PR "Release vX.X.X".
 
 1. Once the PR is approved, merge it into `release`.  **Be sure to paste the release notes from the CHANGELOG into the merge comment/description**.
 
