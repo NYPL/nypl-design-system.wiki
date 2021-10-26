@@ -7,21 +7,19 @@ In order to be accepted, a PR:
 - MUST be created from the `development` branch
 - MUST pass the CI Build (test locally with `npm test`)
 - MUST include a CHANGELOG description of the relevant changes
-- MUST link to any relevant issues, typically to a JIRA ticket
-- MUST include a link to Storybook – grab the multidev link by clicking "Details" in the CI build for Netlify:
-![Details link](https://p24.f4.n0.cdn.getcloudapp.com/items/xQuYk1x2/057117ea-ab62-4a61-a606-406983247a9a.png?source=viewer&v=482ccbfd9b85bf1530d6824c475f4457)
+- MUST link to any relevant issue(s), typically to a JIRA ticket
 - MUST match requirements specified in the [design documentation](http://themetronome.co/) for the component
 - MUST add the component to the `index.ts` export
 
 Additionally, a PR:
 
 - SHOULD pass code requirements (compile)
-- SHOULD follow the naming conventions set up in in the library
-- SHOULD have all `propTypes` declared. (Not familiar with Typescript and `propTypes`? Check out [this cheatsheet](https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples).)
-- SHOULD have stories that show the full functionality of the component in different states (e.g., minimum amount of props, maximum amount of props)
-- SHOULD have tests that cover any added functionality
+- SHOULD follow the naming conventions and patterns set up in in the library
+- SHOULD have all prop typres declared. (Not familiar with Typescript and prop types? Check out [this cheatsheet](https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples).)
+- SHOULD have stories that show the full functionality of the component in different states (e.g., minimum amount of props, maximum amount of props, different visual states)
+- SHOULD have unit tests and snapshot tests that cover any added functionality or design
 - SHOULD contain components that are responsive, accessible, and mobile-first
-- SHOULD contain functional components (i.e., stateless) _if possible for the component_. Not sure what that means? Check out [Twilio's guide to functional components](https://www.twilio.com/blog/react-choose-functional-components).
+- SHOULD contain functional components (i.e., stateless) _if possible_ for the component. Not sure what that means? Check out [Twilio's guide to functional components](https://www.twilio.com/blog/react-choose-functional-components).
 - SHOULD include stories with controls to show off the use of the component – [See Storybook's guide to controls here.](https://storybook.js.org/docs/react/essentials/controls)
 - SHOULD NOT break the test suite in any other way (`npm run test`)
 
