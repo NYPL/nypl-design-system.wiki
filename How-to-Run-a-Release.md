@@ -4,19 +4,21 @@ A scheduled release for the NYPL Design System React Library will be completed b
 
 ## Process
 
-1. Switch to the `development` branch and pull the latest code.  Choose a semver number for the release and create a new branch using the following naming convention: `release-x.x.x`.  Make sure to use the new release number in the branch name.
+1. Switch to the `development` branch and pull the latest code.  Choose a semver number for the release and create a new branch using the following naming convention: `release-x.x.x` where `x.x.x` is the new semver number.
 
 1. Switch to the new release prep branch and run `npm version [<newversion> | major | minor | patch | build]` from the command prompt.  Assuming you select the correct `newversion` value, this will automatically update `package.json` and `package-lock.json` to the correct version number.
 
-1. Edit the CHANGELOG so that all of the changes included in the release fall within a section named with the release number from step 1. Ensure that any breaking changes are listed in a "breaking changes" subsection. Commit and push the changes you just made.
+1. Edit the `CHANGELOG` so that all of the changes included in the `Pre-Release` section now fall within a section named with the release number from step 1. Ensure that any breaking changes are listed in a `Breaking Changes` subsection.
 
-1. Make a PR from the release prep branch to `development` and request appropriate reviewers. Title the PR "Prep for Release vX.X.X".
+1. Make sure the `Latest Version` number has been updated for all components updated or added in the new release.  The `Latest Version` number should match the new semver number.  
 
-1. Once the PR is approved, merge it into `development`.
+1. `commit` and `push` the release prep branch to GitHub. On GitHub, make a PR from the new release prep branch into the `development` branch and request appropriate reviewers. Title the PR `Prep for Release vX.X.X` and add the `Release` label.
 
-1. Make a PR from `development` to `release` and request appropriate reviewers. Title the PR "Release vX.X.X".
+1. Once the PR is approved, merge it into the `development` branch.
 
-1. Once the PR is approved, merge it into `release`.  **Be sure to paste the release notes from the CHANGELOG into the merge comment/description**.
+1. Make a new PR from the `development` branch into the `release` branch and request the appropriate reviewers. Title the PR `Release vX.X.X`.  **Be sure to paste the release notes from the `CHANGELOG` into the PR description.**
+
+1. Once the PR is approved, merge it into the `release` branch.
 
 1. Github Actions will create a git tag and release for this version automatically with the commit description as the release and tag body. You may optionally edit this on the Github releases page. 
 
