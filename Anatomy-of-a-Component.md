@@ -73,13 +73,19 @@ import DSProvider from "../../theme/provider";
 &#32;
 ## Checked
 &#32;
-Note that the `isChecked` property in this example is set to `true` and clicking
-on it won't remove the checkmark; the `isChecked` prop must now be controlled
-and removed manually by the parent component that controls this state.
+Note that the `isChecked` property in this example is
+set to `true` and clicking on it won't remove the
+checkmark; the `isChecked` prop must now be controlled
+and removed manually by the parent component that
+controls this state.
 &#32;
 &#60;Canvas&#62;
   &#60;DSProvider&#62;
-    &#60;Checkbox id="isChecked" labelText="I am checked" isChecked value="1" /&#62;
+    &#60;Checkbox
+      id="isChecked"
+      labelText="I am checked"
+      isChecked value="1"
+    /&#62;
   &#60;/DSProvider&#62;
 &#60;/Canvas&#62;
 &#32;
@@ -208,8 +214,10 @@ import generateUUID from "../../helpers/generateUUID";
 &#32;
 export interface CheckboxProps {
     // ...
-    /** The checkbox's label. This will serve as the text content for a `<label>`
-     * element if `showlabel` is true, or an "aria-label" if `showLabel` is false. */
+    /** The checkbox's label. This will serve as the
+     * text content for a `<label>` element if
+     * `showlabel` is true, or an "aria-label" if
+     * `showLabel` is false. */
     labelText: string;
     // ...
 }
@@ -234,7 +242,8 @@ const Checkbox = React.forwardRef&#60;HTMLInputElement, CheckboxProps&#62;(
     } = props;
 &#32;
     const styles = useMultiStyleConfig("Checkbox", {});
-    const footnote: HelperErrorTextType = isInvalid ? invalidText : helperText;
+    const footnote: HelperErrorTextType =
+      isInvalid ? invalidText : helperText;
     const ariaAttributes = {};
     const onChange = props.onChange || onChangeDefault;
 &#32;
