@@ -1,11 +1,11 @@
 If you navigate to `src/components/` and then into any of the component folders, you'll see that components are made up of the following:
 
-1. **A `__snapshots__` folder.** Snapshot tests created by Jest.
-2. **A `.stories.mdx` file, a `.stories.tsx` file, or both in some cases.** These files shows off the component in [Storybook](http://storybook.js.org/), our component viewer.
+1. **A `__snapshots__` folder.** Snapshot tests created automatically by Jest through the `--updateSnapshot` flag. For example, if they need to be updated, run `npm test -- --updateSnapshot`.
+2. **A `.stories.mdx` file, a `.stories.tsx` file, or both in some cases.** These files shows off the component in [Storybook](http://storybook.js.org/), our component viewer. The primary file is the `[component-name].stories.mdx` file.
 3. **A `.test.tsx` file.** This file contains Jest unit tests for the component.
-4. **A `.tsx` file.** This is the React component.
+4. **A `.tsx` file.** This is the main React component.
 5. **A `*Types.tsx` file.** Some components export Typescript `enums` and `types` used for props.
-6. **A `.scss` file.** Some components may have SCSS to override third-party component styles.
+6. **A `.scss` file.** Some components may have SCSS only to override third-party component styles.
 
 For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/components-form-elements-checkbox--checkbox) component. Please note that what's in `development` may differ from the examples here.
 
