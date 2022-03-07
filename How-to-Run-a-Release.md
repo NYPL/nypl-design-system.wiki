@@ -24,7 +24,7 @@ A scheduled release for the NYPL Design System React Library will be completed b
 
 1. Github Actions will publish the release to npm. You should can make sure the workflow has completed on the "Actions" tab, and then double check it was published successfully on [our package page](https://www.npmjs.com/package/@nypl/design-system-react-components).
 
-### Announce the Release
+## Announce the Release
 
 Once the release has been completed, announce the release in the #design-system Slack channel using the following format:
 
