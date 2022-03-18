@@ -10,7 +10,7 @@ A scheduled release for the NYPL Design System React Library will be completed b
 
 1. Edit the `CHANGELOG` so that all of the changes included in the `Pre-Release` section now fall within a section named with the release number from step 1. Ensure that any breaking changes are listed in a `Breaking Changes` subsection.
 
-1. Make sure the `Latest Version` number has been updated for all components updated or added in the new release.  The `Latest Version` number should match the new semver number.  
+1. Make sure the `Latest Version` number has been updated for all components that have been updated or added in the new release.  The `Latest Version` number should match the new semver number.  
 
 1. `commit` and `push` the release prep branch to GitHub. On GitHub, make a PR from the new release prep branch into the `development` branch and request appropriate reviewers. Title the PR `Prep for Release vX.X.X` and add the `Release` label.
 
