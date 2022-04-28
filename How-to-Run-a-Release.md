@@ -1,6 +1,6 @@
 ## Schedule
 
-A scheduled release for the NYPL Design System React Library will be completed bi-weekly on Thursday mornings.  This schedule is in alignment with the Design System 2-week development sprint cycles.
+A scheduled release for the NYPL Reservoir Design System React Library will be completed bi-weekly on Thursday mornings.  This schedule is in alignment with the Reservoir 2-week development sprint cycles.
 
 ## Process
 
@@ -28,8 +28,8 @@ A scheduled release for the NYPL Design System React Library will be completed b
 
 Once the release has been completed, announce the release in the #design-system Slack channel using the following format:
 
->@channel #release<br>
->The NYPL Design System React Library has been upgraded from `#.#.#` to `#.#.#`. The CHANGELOG can be viewed here: https://github.com/NYPL/nypl-design-system/blob/development/CHANGELOG.md
+>@channel #release #reservoir #reactlibrary<br>
+>The NYPL Resrvoir Design System React Library has been upgraded from `#.#.#` to `#.#.#`. The CHANGELOG can be viewed here: https://github.com/NYPL/nypl-design-system/blob/development/CHANGELOG.md
 >
 >Notable in this release:
 >- [component1]
