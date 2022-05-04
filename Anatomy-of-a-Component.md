@@ -93,7 +93,7 @@ The `Checkbox` component renders `<label>` and ...
 &#32;
 Resources:
 &#32;
-- [W3C WAI ARIA Checkbox Example](https://www.w3.org/TR/wai-aria-practices-1.1/examples/checkbox/checkbox-1/checkbox-1.html)
+- [W3C WAI ARIA Checkbox Example](https://www.w3.org...)
 - ...
 &#32;
 ## Checked
@@ -141,12 +141,13 @@ Note that the `isChecked` property in this example is set to...
     <tbody>
         <tr>
             <td>
-<pre><code>import * as React from "react";
+<pre><code>import { Flex, Spacer } from "@chakra-ui/react";
+import * as React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import renderer from "react-test-renderer";
-import * as generateUUID from "../../helpers/generateUUID";
+&#32;
 import Checkbox from "./Checkbox";
 &#32;
 describe("Checkbox Accessibility", () => {
@@ -161,15 +162,14 @@ describe("Checkbox Accessibility", () => {
     );
     expect(await axe(container)).toHaveNoViolations();
   });
+  // ...
 });
 &#32;
 describe("Checkbox", () => {
   let changeHandler;
-  let generateUUIDSpy;
 &#32;
   beforeEach(() => {
     changeHandler = jest.fn();
-    generateUUIDSpy = jest.spyOn(generateUUID, "default");
   });
 &#32;
   it("Renders with a checkbox input and label", () => {
@@ -220,18 +220,17 @@ describe("Checkbox", () => {
     <tbody>
         <tr>
             <td>
-<pre><code>import * as React from "react";
-import {
+<pre><code>import {
   Box,
   Checkbox as ChakraCheckbox,
   Icon,
   useMultiStyleConfig,
 } from "@chakra-ui/react";
+import * as React from "react";
 &#32;
 import HelperErrorText, {
   HelperErrorTextType,
 } from "../HelperErrorText/HelperErrorText";
-import generateUUID from "../../helpers/generateUUID";
 &#32;
 export interface CheckboxProps {
     // ...
@@ -243,13 +242,13 @@ export interface CheckboxProps {
     // ...
 }
 &#32;
-const Checkbox = React.forwardRef&#60;HTMLInputElement, CheckboxProps&#62;(
-  (props, ref?) => {
+export const Checkbox = chakra(
+  React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref?) => {
     const {
       className,
       invalidText,
       helperText,
-      id = generateUUID(),
+      id,
       isChecked,
       isDisabled = false,
       isIndeterminate = false,
@@ -260,6 +259,7 @@ const Checkbox = React.forwardRef&#60;HTMLInputElement, CheckboxProps&#62;(
       showHelperInvalidText = true,
       showLabel = true,
       value,
+      ...rest
     } = props;
 &#32;
     const styles = useMultiStyleConfig("Checkbox", {});
@@ -291,19 +291,20 @@ const Checkbox = React.forwardRef&#60;HTMLInputElement, CheckboxProps&#62;(
                 defaultIsChecked: false,
               })}
           icon={icon}
+          alignItems="flex-start"
           __css={styles}
-          {...attributes}
+          {...ariaAttributes}
+          {...rest}
         &#62;
           {showLabel && labelText}
         &#60;/ChakraCheckbox&#62;
         {footnote && showHelperInvalidText && (
-          &#60;Box __css={styles.helper}&#62;
-            &#60;HelperErrorText
-              id={`${id}-helperText`}
-              isInvalid={isInvalid}
-              text={footnote}
-            /&#62;
-          &#60;/Box&#62;
+          &#60;HelperErrorText
+            id={`${id}-helperText`}
+            isInvalid={isInvalid}
+            text={footnote}
+            __css={styles.helperErrorText}
+          /&#62;
         )}
       &#60;/&#62;
     );
