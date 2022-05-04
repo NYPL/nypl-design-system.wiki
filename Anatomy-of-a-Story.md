@@ -10,29 +10,31 @@ Currently, many stories are written using [Markdown Documentation(MDX)](https://
 When writing a story, we want to include a structure that consists of but is not limited to:
 
 * `<Meta>`
-  * To add the page to the right Storybook category using `title={getCategory("...")}`
-  * To configure Figma with `decorators=[withDesign]`
-  * To add the Figma reference with `parameters={{ design: { type: “figma”, url: “...” } }}`
-  * To add a reference to Jest unit tests through `parameters={{ jest: ["....test.tsx"] }}`
-  * To add `argTypes` to declare if a prop has a default value or is disabled. Always show every prop but disable if users should not update it (such as the `id` prop).
+  * To add the page to the right Storybook category, set `title={getCategory("...")}`
+  * Declare the component by setting `component={...}`
+  * Configure Figma with `decorators=[withDesign]`
+  * Add the Figma reference with `parameters={{ design: { type: “figma”, url: “...” } }}`
+  * Add a reference to Jest unit tests through `parameters={{ jest: ["....test.tsx"] }}`
+  * Add `argTypes` to declare if a prop has a default value or is disabled. Always show every prop but disable if users should not update it (such as the `id` prop).
 * Title
   * An h1 `#` heading
-* `<Description of={...}>`
-  * To use the component's code comment block for its description
-* More Details Block (optional)
-  * To add more explanatory text for the component
-* `<Canvas withToolbar>`
-  * To wrap the `<Story>` component that displays the tab in Storybook
-* `<ArgsTable>`
-  * To display the comment block for every prop in the component’s interface
-* Accessibility SubTitle (if applicable)
-  * An h2 `##` heading to add explanations, caveats, etc regarding the accessibility of a component.
-* Example SubTitles (optional)
-  * h2 `##` headings to describe different types of examples
-  * Here's where the `<Canvas>` and `<DSProvider>` components and text can be used to render patterns and code blocks to resemble the component examples from Figma
-* Code Implementation SubTitle (optional)
-  * An h2 `##` heading to add more details for complicated component usage
-  * Here's where the `<Canvas>` and `<DSProvider>` components and text can be used to render patterns and code blocks
+* Component Version Table
+  * This table contains the DS version where the component was first added and where it was last updated.
+* Table of Contents
+  * List of all the headings in the component's story. This always includes `Overview`, `Component Props`, and `Accessibility`. The rest of the headings are based on props that should be highlighted and examples.
+* Overview
+  * This mandatory first heading contains the general description of the component.
+  * Declare `<Description of={...}>` to use the component's code comment block for its description
+* Component Props
+  * This mandatory heading contains the main `Canvas` block with `args` set to controls in Storybook's "Canvas" section.
+  * `<Canvas withToolbar>` is used to wrap the `<Story>` component that displays the tab in Storybook
+  * This section also declares `<ArgsTable storybook="...">` to display the comment block for every prop in the component’s interface
+* Accessibility
+  * This mandatory heading contains accessibility information about the component.
+  * Make sure this also contains a list of "Resources" linking to relevant accessibility resources. Link credible resources such as from W3C or Deque.
+* Optional Headings
+  * If additional headings were declared in the "Table of Contents", those headings must be written here. Typically, they describe component variants, component props, and component examples.
+  * Here's where the `<Canvas>` and `<DSProvider>` components and text can be used to render patterns and code blocks to resemble the component examples from the relevant Figma designs.
 
 ## Code Example
 
@@ -54,17 +56,15 @@ import { withDesign } from "storybook-addon-designs";
 import Button, { ButtonElementType } from "./Button";
 import { ButtonTypes } from "./ButtonTypes";
 import Icon from "../Icons/Icon";
-import {
-  IconAlign,
-  IconNames,
-  IconRotationTypes,
-  IconSizes,
-} from "../Icons/IconTypes";
 import { getCategory } from "../../utils/componentCategories";
 import DSProvider from "../../theme/provider";
-import { getStorybookEnumValues } from "../../utils/utils";
 
-export const enumValues = getStorybookEnumValues(ButtonTypes, "ButtonTypes");
+export const iconNames = [
+  "accessibility_full",
+  "accessibility_partial",
+  "action_check_circle",
+  // ...
+];
 
 <Meta
   title={getCategory("Button")}
@@ -78,13 +78,9 @@ export const enumValues = getStorybookEnumValues(ButtonTypes, "ButtonTypes");
     jest: ["Button.test.tsx"],
   }}
   argTypes={{
-    additionalStyles: { control: false },
-    attributes: { control: false },
     buttonText: { description: "Only used for Storybook" },
     buttonType: {
-      control: { type: "select" },
-      table: { defaultValue: { summary: "ButtonType.Primary" } },
-      options: enumValues.options,
+      table: { defaultValue: { summary: "primary" } },
     },
     className: { control: false },
     displayIcon: { description: "Only used for Storybook." },
@@ -93,7 +89,7 @@ export const enumValues = getStorybookEnumValues(ButtonTypes, "ButtonTypes");
     },
     iconType: {
       control: { type: "select" },
-      options: Object.values(IconNames).map((value) => value),
+      options: iconNames,
       description: "Select the icon. Only used for Storybook.",
     },
     id: { control: false },
@@ -108,36 +104,48 @@ export const enumValues = getStorybookEnumValues(ButtonTypes, "ButtonTypes");
 | Component Version | DS Version |
 | ----------------- | ---------- |
 | Added             | `0.0.4`    |
-| Latest            | `0.25.9`   |
+| Latest            | `0.28.0`   |
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Component Props](#component-props)
+- [Accessibility](#accessibility)
+- [Button Groups](#button-groups)
+- [With Icons](#with-icons)
+- [Patterns](#patterns)
+- [Other Examples](#other-examples)
+
+## Overview
 
 <Description of={Button} />
 
 Update the `buttonType` in the Controls section to see the types of buttons
 that can be rendered.
 
-- `ButtonTypes.Primary` is used for actions that move the user forward.
-- `ButtonTypes.Secondary` is used for actions that move the user back, such as cancellations.
-- `ButtonTypes.Callout` is used for call to action text such as "Donate".
-- `ButtonTypes.Pill` is used for equally weighted actions within cards and always in a set.
-- `ButtonTypes.Link` is used for equally weighted actions in a text based list.
-- `ButtonTypes.NoBrand` is a variant used when there is no brand and will display
-  the background color as black.
+- `"primary"` is used for actions that move the user forward. This is the default.
+- `"secondary"` is used for actions that move the user back, such as cancellations.
+- `"callout"` is used for call to action text such as "Donate".
+- `"pill"` is used for equally weighted actions within cards and always in a set.
+- `"link"` is used for equally weighted actions in a text based list.
+- `"noBrand"` is a variant used when there is no brand and will display the
+  background color as black.
 
 When one and only one `Icon` component is passed inside a `Button` component with
 no text, it will automatically be configured to use the `"iconOnly"` type.
+
+## Component Props
 
 <Canvas withToolbar>
   <Story
     name="Button with Controls"
     args={{
-      additionalStyles: undefined,
-      attributes: undefined,
       buttonText: "Button Text",
-      buttonType: "ButtonTypes.Primary",
+      buttonType: "primary",
       className: undefined,
       displayIcon: false,
       displayIconLeft: true,
-      iconType: IconNames.Search,
+      iconType: "search",
       id: "button-id",
       isDisabled: false,
       mouseDown: undefined,
@@ -146,21 +154,21 @@ no text, it will automatically be configured to use the `"iconOnly"` type.
     }}
   >
     {(args) => (
-      <Button {...args} buttonType={enumValues.getValue(args.buttonType)}>
+      <Button
+        buttonType={args.buttonType}
+        className={args.className}
+        id={args.id}
+        isDisabled={args.isDisabled}
+        mouseDown={args.mouseDown}
+        onClick={args.onClick}
+        type={args.type}
+      >
         {args.displayIcon && args.displayIconLeft && (
-          <Icon
-            name={args.iconType}
-            align={IconAlign.Left}
-            size={IconSizes.Small}
-          />
+          <Icon name={args.iconType} align="left" size="small" />
         )}
         {args.buttonText}
         {args.displayIcon && !args.displayIconLeft && (
-          <Icon
-            name={args.iconType}
-            align={IconAlign.Right}
-            size={IconSizes.Small}
-          />
+          <Icon name={args.iconType} align="right" size="small" />
         )}
       </Button>
     )}
@@ -168,6 +176,21 @@ no text, it will automatically be configured to use the `"iconOnly"` type.
 </Canvas>
 
 <ArgsTable story="Button with Controls" />
+
+## Accessibility
+
+The Reservoir `Button` component renders an HTML `<button>` element that is
+accessible. `Button`s should be used to perform user actions or submit forms,
+never to link and go to another page. For `Button`s without text and only an
+icon, make sure to pass an `aria-label` value to the `Button`. `Button`s cannot
+have images of text.
+
+Resources:
+
+- [W3C WAI ARIA Button](https://www.w3.org/TR/wai-aria-practices-1.1/#button)
+- [W3C WAI ARIA Button Examples](https://www.w3.org/TR/wai-aria-practices-1.1/examples/button/button.html)
+- [MDN ARIA: button role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role)
+- [Chakra UI Button](https://chakra-ui.com/docs/components/form/button)
 
 ## Button Groups
 
@@ -178,8 +201,10 @@ be used to wrap the `Button` component.
 <Canvas>
   <Story name="Button Groups">
     <ButtonGroup>
-      <Button buttonType={ButtonTypes.Secondary}>Button</Button>
-      <Button buttonType={ButtonTypes.Primary}>Submit</Button>
+      <Button buttonType="secondary" id="group-1">
+        Button
+      </Button>
+      <Button id="group-2">Submit</Button>
     </ButtonGroup>
   </Story>
 </Canvas>
@@ -192,22 +217,14 @@ to see the full list of icon and logo names that can be rendered.
 
 <Canvas>
   <Story name="With Icon">
-    <VStack align="left" width="150px">
-      <Button>
-        <Icon
-          name={IconNames.Search}
-          align={IconAlign.Left}
-          size={IconSizes.Small}
-        />
+    <VStack align="left" spacing="input.group.button.vstack" width="150px">
+      <Button id="icon-1">
+        <Icon name="search" align="left" size="small" />
         Button Text
       </Button>
-      <Button>
+      <Button id="icon-2">
         Button Text
-        <Icon
-          name={IconNames.Search}
-          align={IconAlign.Right}
-          size={IconSizes.Small}
-        />
+        <Icon name="search" align="right" size="small" />
       </Button>
     </VStack>
   </Story>
@@ -218,22 +235,17 @@ The icon can be placed to the left or the right of the button text.
 <Canvas>
   <DSProvider>
     <ButtonGroup>
-      <Button buttonType={ButtonTypes.Secondary}>
-        <Icon
-          name={IconNames.Arrow}
-          iconRotation={IconRotationTypes.Rotate90}
-          align={IconAlign.Left}
-          size={IconSizes.Small}
-        />
+      <Button buttonType="secondary" id="icon-left">
+        <Icon name="arrow" iconRotation="rotate90" align="left" size="small" />
         Previous
       </Button>
-      <Button buttonType={ButtonTypes.Secondary}>
+      <Button buttonType="secondary" id="icon-right">
         Next
         <Icon
-          name={IconNames.Arrow}
-          iconRotation={IconRotationTypes.Rotate270}
-          align={IconAlign.Right}
-          size={IconSizes.Small}
+          name="arrow"
+          iconRotation="rotate270"
+          align="right"
+          size="small"
         />
       </Button>
     </ButtonGroup>
@@ -241,43 +253,19 @@ The icon can be placed to the left or the right of the button text.
 </Canvas>
 
 Text in a button is optional if an icon is rendered, but make sure that there
-is an `aria-label` passed to the `Button` component through the `attributes` prop:
-`attributes={{ "aria-label": "Previous" }}`
+is an `aria-label` passed to the `Button` component `aria-label="Previous"`.
 
 <Canvas>
   <DSProvider>
     <ButtonGroup>
-      <Button
-        buttonType={ButtonTypes.Secondary}
-        attributes={{
-          "aria-label": "Previous",
-        }}
-      >
-        <Icon
-          name={IconNames.Arrow}
-          iconRotation={IconRotationTypes.Rotate90}
-          size={IconSizes.Small}
-        />
+      <Button aria-label="Previous" buttonType="secondary" id="prev-btn">
+        <Icon name="arrow" iconRotation="rotate90" size="small" />
       </Button>
-      <Button
-        buttonType={ButtonTypes.Secondary}
-        attributes={{
-          "aria-label": "Next",
-        }}
-      >
-        <Icon
-          name={IconNames.Arrow}
-          iconRotation={IconRotationTypes.Rotate270}
-          size={IconSizes.Small}
-        />
+      <Button aria-label="Next" buttonType="secondary" id="next-btn">
+        <Icon name="arrow" iconRotation="rotate270" size="small" />
       </Button>
-      <Button
-        buttonType={ButtonTypes.Secondary}
-        attributes={{
-          "aria-label": "Close",
-        }}
-      >
-        <Icon name={IconNames.Close} size={IconSizes.Small} />
+      <Button aria-label="Close" buttonType="secondary" id="close-btn">
+        <Icon name="close" size="small" />
       </Button>
     </ButtonGroup>
   </DSProvider>
@@ -286,21 +274,23 @@ is an `aria-label` passed to the `Button` component through the `attributes` pro
 ## Patterns
 
 Buttons are blue by default but should be red when it is intended to be used as
-a call out. The "Back to Top" button must be of `ButtonTypes` `Secondary` and
+a call out. The "Back to Top" button must be of `buttonType="secondary"` and
 must include an up arrow icon on the right side.
 
 <Canvas>
   <Story name="Patterns">
     <ButtonGroup>
-      <Button buttonType={ButtonTypes.Callout}>Donate to this library</Button>
-      <Button buttonType={ButtonTypes.Secondary}>
+      <Button buttonType="callout" id="donate-btn">
+        Donate to this library
+      </Button>
+      <Button buttonType="secondary" id="top-btn">
         Back to Top
         <Icon
-          name={IconNames.Arrow}
-          iconRotation={IconRotationTypes.Rotate180}
-          size={IconSizes.Small}
+          name="arrow"
+          iconRotation="rotate180"
+          size="small"
           className="right"
-          align={IconAlign.Right}
+          align="right"
         />
       </Button>
     </ButtonGroup>
@@ -309,17 +299,27 @@ must include an up arrow icon on the right side.
 
 ## Other Examples
 
-The different `ButtonTypes` modified by the `buttonType` prop:
+The variations modified by the `buttonType` prop:
 
 <Canvas>
   <DSProvider>
     <ButtonGroup>
-      <Button buttonType={ButtonTypes.Primary}>Primary</Button>
-      <Button buttonType={ButtonTypes.Secondary}>Secondary</Button>
-      <Button buttonType={ButtonTypes.Callout}>Callout</Button>
-      <Button buttonType={ButtonTypes.Pill}>Pill</Button>
-      <Button buttonType={ButtonTypes.Link}>Link</Button>
-      <Button buttonType={ButtonTypes.NoBrand}>NoBrand</Button>
+      <Button id="primary-btn">primary</Button>
+      <Button buttonType="secondary" id="secondary-btn">
+        secondary
+      </Button>
+      <Button buttonType="callout" id="callout-btn">
+        callout
+      </Button>
+      <Button buttonType="pill" id="pill-btn">
+        pill
+      </Button>
+      <Button buttonType="link" id="link-btn">
+        link
+      </Button>
+      <Button buttonType="noBrand" id="nobrand-btn">
+        noBrand
+      </Button>
     </ButtonGroup>
   </DSProvider>
 </Canvas>
@@ -329,8 +329,12 @@ Modifying the `isDisabled` prop:
 <Canvas>
   <DSProvider>
     <ButtonGroup>
-      <Button isDisabled={false}>Enabled</Button>
-      <Button isDisabled>isDisabled</Button>
+      <Button id="enabled-btn" isDisabled={false}>
+        Enabled
+      </Button>
+      <Button id="disabled-btn" isDisabled>
+        isDisabled
+      </Button>
     </ButtonGroup>
   </DSProvider>
 </Canvas>
