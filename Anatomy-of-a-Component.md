@@ -4,10 +4,9 @@ If you navigate to `src/components/` and then into any of the component folders,
 2. **A `.stories.mdx` file, a `.stories.tsx` file, or both in some cases.** These files shows off the component in [Storybook](http://storybook.js.org/), our component viewer. The primary file is the `[component-name].stories.mdx` file.
 3. **A `.test.tsx` file.** This file contains Jest unit tests for the component.
 4. **A `.tsx` file.** This is the main React component.
-5. **A `*Types.tsx` file.** Some components export Typescript `enums` and `types` used for props.
-6. **A `.scss` file.** Some components may have SCSS only to override third-party component styles.
+5. **A `.scss` file.** Some components may have SCSS only to override third-party component styles.
 
-For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/components-form-elements-checkbox--checkbox) component. Please note that what's in `development` may differ from the examples here.
+For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/reservoir/v1/?path=/story/components-form-elements-checkbox--checkbox) component. Please note that what's in `development` may differ from the examples here.
 
 <table>
     <thead>
@@ -19,12 +18,13 @@ For the purposes of this documentation, we'll be walking through the [`Checkbox`
     <tbody>
         <tr>
             <td>
-<pre><code>import { ... } from "@storybook/addon-docs";
+<pre><code>import { HStack } from "@chakra-ui/react";
+import { ... } from "@storybook/addon-docs";
 import { withDesign } from "storybook-addon-designs";
+&#32;
 import Checkbox from "./Checkbox";
 import { onChangeDefault } from "./Checkbox";
 import { getCategory } from "../../utils/componentCategories";
-&#32;
 import DSProvider from "../../theme/provider";
 &#32;
 &#60;Meta
@@ -51,7 +51,23 @@ import DSProvider from "../../theme/provider";
 | Component Version | DS Version |
 | ----------------- | ---------- |
 | Added             | `0.1.0`    |
-| Latest            | `0.25.9`   |
+| Latest            | `1.0.0`    |
+&#32;
+## Table of Contents
+&#32;
+- [Overview](#overview)
+- [Component Props](#component-props)
+- [Accessibility](#accessibility)
+- [Checked](#checked)
+- [Indeterminate](#indeterminate)
+- [Focused](#focused)
+- [Errored](#errored)
+- [Disabled](#disabled)
+- [Helper Text](#helper-text)
+- [Error Text](#error-text)
+- [With JSX Element Label](#with-jsx-element-label)
+&#32;
+## Overview
 &#32;
 &#60;Description of={Checkbox} /&#62;
 &#32;
@@ -71,13 +87,18 @@ import DSProvider from "../../theme/provider";
 &#32;
 &#60;ArgsTable story="Checkbox" /&#62;
 &#32;
+## Accessibility
+&#32;
+The `Checkbox` component renders `<label>` and ...
+&#32;
+Resources:
+&#32;
+- [W3C WAI ARIA Checkbox Example](https://www.w3.org/TR/wai-aria-practices-1.1/examples/checkbox/checkbox-1/checkbox-1.html)
+- ...
+&#32;
 ## Checked
 &#32;
-Note that the `isChecked` property in this example is
-set to `true` and clicking on it won't remove the
-checkmark; the `isChecked` prop must now be controlled
-and removed manually by the parent component that
-controls this state.
+Note that the `isChecked` property in this example is set to...
 &#32;
 &#60;Canvas&#62;
   &#60;DSProvider&#62;
@@ -93,7 +114,7 @@ controls this state.
 </code></pre>
             </td>
             <td>
-                <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/components-form-elements-checkbox--checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
+                <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/reservoir/v1/?path=/story/components-form-elements-checkbox--checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
 <p>This file uses the <code>.mdx</code> file extension for the ability to use JSX and React components in markdown files.</p>
 <p>Storybook has great documentation if you've never used it before. <a href="https://storybook.js.org/">Check out their documentation here.</a></p>
 <p>We use <a href="https://storybook.js.org/docs/react/essentials/controls">Controls</a> to show off component functionality.</p>
