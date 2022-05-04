@@ -1,6 +1,6 @@
 If you navigate to `src/components/` and then into any of the component folders, you'll see that components are made up of the following:
 
-1. **A `__snapshots__` folder.** Snapshot tests created automatically by Jest through the `--updateSnapshot` flag. For example, if they need to be updated, run `npm test -- --updateSnapshot`.
+1. **A `__snapshots__` folder.** Snapshot tests created **automatically** by Jest through the `--updateSnapshot` flag. For example, if they need to be updated, run `npm test -- --updateSnapshot`.
 2. **A `.stories.mdx` file, a `.stories.tsx` file, or both in some cases.** These files shows off the component in [Storybook](http://storybook.js.org/), our component viewer. The primary file is the `[component-name].stories.mdx` file.
 3. **A `.test.tsx` file.** This file contains Jest unit tests for the component.
 4. **A `.tsx` file.** This is the main React component.
@@ -59,13 +59,7 @@ import DSProvider from "../../theme/provider";
 - [Component Props](#component-props)
 - [Accessibility](#accessibility)
 - [Checked](#checked)
-- [Indeterminate](#indeterminate)
-- [Focused](#focused)
-- [Errored](#errored)
-- [Disabled](#disabled)
-- [Helper Text](#helper-text)
-- [Error Text](#error-text)
-- [With JSX Element Label](#with-jsx-element-label)
+// ... other headings
 &#32;
 ## Overview
 &#32;
@@ -94,11 +88,11 @@ The `Checkbox` component renders `<label>` and ...
 Resources:
 &#32;
 - [W3C WAI ARIA Checkbox Example](https://www.w3.org...)
-- ...
+// ... more accessibility links
 &#32;
 ## Checked
 &#32;
-Note that the `isChecked` property in this example is set to...
+Note that the `isChecked` property in this example is...
 &#32;
 &#60;Canvas&#62;
   &#60;DSProvider&#62;
@@ -142,10 +136,10 @@ Note that the `isChecked` property in this example is set to...
         <tr>
             <td>
 <pre><code>import { Flex, Spacer } from "@chakra-ui/react";
-import * as React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
+import * as React from "react";
 import renderer from "react-test-renderer";
 &#32;
 import Checkbox from "./Checkbox";
@@ -233,13 +227,13 @@ import HelperErrorText, {
 } from "../HelperErrorText/HelperErrorText";
 &#32;
 export interface CheckboxProps {
-    // ...
-    /** The checkbox's label. This will serve as the
-     * text content for a `<label>` element if
-     * `showlabel` is true, or an "aria-label" if
-     * `showLabel` is false. */
-    labelText: string;
-    // ...
+  // ...
+  /** The checkbox's label. This will serve as the
+    * text content for a `<label>` element if
+    * `showlabel` is true, or an "aria-label" if
+    * `showLabel` is false. */
+  labelText: string;
+  // ...
 }
 &#32;
 export const Checkbox = chakra(
