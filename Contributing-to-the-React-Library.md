@@ -15,7 +15,7 @@ Additionally, a PR:
 
 - SHOULD pass code requirements (compile)
 - SHOULD follow the naming conventions and patterns set up in in the library
-- SHOULD have all prop typres declared. (Not familiar with Typescript and prop types? Check out [this cheatsheet](https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples).)
+- SHOULD have all prop types declared. (Not familiar with Typescript and prop types? Check out [this cheatsheet](https://github.com/typescript-cheatsheets/react/blob/cc2ec67e0b36b7e838df8f2a54b4cd84df6c78cd/README.md#useful-react-prop-type-examples).)
 - SHOULD have stories that show the full functionality of the component in different states (e.g., minimum amount of props, maximum amount of props, different visual states)
 - SHOULD have unit tests and snapshot tests that cover any added functionality or design
 - SHOULD contain components that are responsive, accessible, and mobile-first
@@ -29,6 +29,7 @@ All code reviews MUST be approved by at least 1 maintainer. As a contributor, pl
 **Maintainers:**
 - Marty Brutvan ([bigfishdesign13](http://github.com/bigfishdesign13))
 - Edwin Guzman ([edwinguzman](http://github.com/edwinguzman))
+- Olivia Wong ([oliviawongnyc](https://github.com/oliviawongnyc))
 
 ## What do I do after my PR was approved?
 Congrats on your approval! To move forward, your code MUST now be merged into the `development` branch.
@@ -36,9 +37,9 @@ Congrats on your approval! To move forward, your code MUST now be merged into th
 Once your PR has been merged, you may be asked by a maintainer to run a release. Those instructions can be found [here](https://github.com/NYPL/nypl-design-system/wiki/How-to-Run-a-Release).
 
 ### Storybook
-Running the static Storybook instance locally is OPTIONAL and should not be necessary. When changes are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. This branch is used to deploy to [Github Pages](https://nypl.github.io/nypl-design-system/storybook-static/?path=/story/introduction--page).
+Running the static Storybook instance locally is OPTIONAL and should not be necessary. When changes are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. This branch is used to deploy to [Github Pages](https://nypl.github.io/nypl-design-system/reservoir/v1).
 
-If you need to test the static build locally, run `npm run build-storybook` and then view the `storybook-static/index.html` file in a browser. No server needs to be running since this is a static website. If you do run the static Storybook `npm` script, do not commit the `storybook-static` directory.
+If you need to test the static build locally, run `npm run build-storybook:v1` and then view the `reservoir/v1/index.html` file in a browser. No server needs to be running since this is a static website. If you do run the static Storybook `npm` script, do not commit the `storybook-static` directory.
 
 ## Need help?
 Are you stuck or unsure how to make some of these things work? Publish a draft PR and we can provide pointers. Would you like extra clarification with some of these concepts? The [Design System slack channel](https://app.slack.com/client/T025G613T/CLH9PL04E) has a bunch of people who want to help.
