@@ -31,7 +31,7 @@ Once the release has been completed, announce the release in the #design-system 
 >@channel #release #reservoir #reactlibrary<br>
 >The NYPL Reservoir Design System React Library has been upgraded from `#.#.#` to `#.#.#`. The CHANGELOG can be viewed here: https://github.com/NYPL/nypl-design-system/blob/development/CHANGELOG.md
 >
->Notable in this release:
+>Release highlights:
 >- [component1]
 >- [component2]
 >- etc.
