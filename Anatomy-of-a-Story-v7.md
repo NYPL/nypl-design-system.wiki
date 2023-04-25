@@ -198,8 +198,8 @@ import * as AccordionStories from "./Accordion.stories";
 The `Accordion` component displays ....
 
 <Source
-  code={`
-const accordionData = [
+  code={
+`const accordionData = [
   {
     accordionType: "default",
     label: "Tom Nook",
@@ -258,8 +258,8 @@ one object in the array passed into the `accordionData` prop.
 <Canvas of={AccordionStories.FaqContent} />
 
 <Source
-  code={`
-export const faqContent: AccordionDataProps[] = [ ... ];
+  code={
+`export const faqContent: AccordionDataProps[] = [ ... ];
 
 ...
 
