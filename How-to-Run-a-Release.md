@@ -24,6 +24,8 @@ A scheduled release for the NYPL Reservoir Design System React Library will be c
 
 1. Github Actions will publish the release to npm. You should can make sure the workflow has completed on the "Actions" tab, and then double check it was published successfully on [our package page](https://www.npmjs.com/package/@nypl/design-system-react-components).
 
+1. Currently, the Storybook documentation site needs to be manually deployed. To do so, once all the above steps are complete, (1) checkout the `gh-pages` branch, (2) merge the `release` branch into the `gh-pages` branch, (3) push the branch. Verify that the Storybook documentation site has been updated on [Github Pages](https://nypl.github.io/nypl-design-system/reservoir/v2).
+
 ## Announce the Release
 
 Once the release has been completed, announce the release in the #design-system Slack channel using the following format:
