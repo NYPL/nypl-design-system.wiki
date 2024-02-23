@@ -30,10 +30,15 @@ A scheduled release for the NYPL Reservoir Design System React Library will be c
 
 Once the release has been completed, announce the release in the #design-system Slack channel using the following format:
 
->@channel #release #reservoir #reactlibrary<br>
+>@channel #release #reservoir #reactlibrary :atom_symbol:<br>
 >The NYPL Reservoir Design System React Library has been upgraded from `#.#.#` to `#.#.#`. The CHANGELOG can be viewed here: https://github.com/NYPL/nypl-design-system/blob/development/CHANGELOG.md
 >
->Release Highlights:
->- [component1]
->- [component2]
+>**Release Highlights** :tada:
+>- [item]
+>- [item]
+>- etc.
+>
+>**What's Next for Reservoir** :eyes:
+>- [item]
+>- [item]
 >- etc.
