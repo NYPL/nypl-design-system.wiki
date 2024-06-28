@@ -1,85 +1,59 @@
-If you navigate to `src/components/` and then into any of the component folders, you'll see that components are made up of the following:
+All Reservoir DS components are in the `src/components/` directory. Alongside the DS component are Storybook documentation and other components that include `AccessibilityGuide`, `Chakra`, `ComponentWrapper`, `DevelopmentGuide`, and `StyleGuide`. Generally, a DS component folder consists of the following:
 
-1. **A `__snapshots__` folder.** Snapshot tests created **automatically** by Jest through the `--updateSnapshot` flag. For example, if they need to be updated, run `npm test -- --updateSnapshot`.
-2. **A `.stories.mdx` file, a `.stories.tsx` file, or both in some cases.** These files shows off the component in [Storybook](http://storybook.js.org/), our component viewer. The primary file is the `[component-name].stories.mdx` file.
-3. **A `.test.tsx` file.** This file contains Jest unit tests for the component.
-4. **A `.tsx` file.** This is the main React component.
-5. **A `.scss` file.** Some components may have SCSS only to override third-party component styles.
+1. **A `__snapshots__` folder**: Snapshot tests created **automatically** by Jest through the `--updateSnapshot` flag. For example, if they need to be updated, run `npm test -- --updateSnapshot`.
+2. **A `.mdx` file**: This is the main file for a component's Storybook documentation page. The documentation includes the component version table, the table of contents, and other sections that describe the component and its features. The convention is to include little or no React code in this file besides the Storybook block components.
+3. **A `.stories.tsx` file**: This is the main file for the React code for a component, its variants, and working examples. The convention is to create a `meta` object to describe the component and its props, and various high-level `Story` components to render in the `.mdx` file described above.
+4. **A `.test.tsx` file**: This file contains Jest unit tests for the component.
+5. **A `.tsx` file**: This is the main React component.
+6. **A `[name]ChangelogData.ts` file**: This contains all the changes per release for the component.
+7. **A `.scss` file**: Only true for components that need SCSS overrides for third-party component styles.
 
-For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/reservoir/v1/?path=/story/components-form-elements-checkbox--checkbox) component. Please note that what's in `development` may differ from the examples here.
+For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/reservoir/v3/?path=/docs/components-form-elements-checkbox--docs) component. Please note that what's in `development` may differ from the examples here.
 
 <table>
     <thead>
         <tr>
-            <th><code>Checkbox.stories.mdx</code></th>
+            <th><code>Checkbox.mdx</code></th>
             <th>Description</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td>
-<pre><code>import { HStack } from "@chakra-ui/react";
-import { ... } from "@storybook/addon-docs";
-import { withDesign } from "storybook-addon-designs";
+<pre><code>import { ArgTypes, Canvas, Description, Meta } from "@storybook/blocks";
 &#32;
-import Checkbox from "./Checkbox";
-import { onChangeDefault } from "./Checkbox";
-import { getCategory } from "../../utils/componentCategories";
-import DSProvider from "../../theme/provider";
+import ComponentChangelogTable from "../../utils/ComponentChangelogTable";
+import * as CheckboxStories from "./Checkbox.stories";
+import Link from "../Link/Link";
+import { changelogData } from "./checkboxChangelogData";
 &#32;
-&#60;Meta
-  title={getCategory("Checkbox")}
-  component={Checkbox}
-  decorators={[withDesign]}
-  parameters={{
-    design: {
-      type: "figma",
-      url:
-        "https://www.figma.com/file/...",
-    },
-    jest: ["Checkbox.test.tsx"],
-  }}
-  argTypes={{
-    className: { control: false },
-    id: { control: false },
-    // ...
-  }}
-/&#62;
+&#60;Meta of={CheckboxStories} /&#62;
 &#32;
 # Checkbox
 &#32;
 | Component Version | DS Version |
 | ----------------- | ---------- |
 | Added             | `0.1.0`    |
-| Latest            | `1.0.0`    |
+| Latest            | `3.1.4`    |
 &#32;
 ## Table of Contents
 &#32;
-- [Overview](#overview)
-- [Component Props](#component-props)
-- [Accessibility](#accessibility)
-- [Checked](#checked)
+- {<Link href="#overview" target="_self">Overview</Link>}
+- {<Link href="#component-props" target="_self">Component Props</Link>}
+- {<Link href="#accessibility" target="_self">Accessibility</Link>}
 // ... other headings
 &#32;
 ## Overview
 &#32;
-&#60;Description of={Checkbox} /&#62;
+&#60;Description of={CheckboxStories} /&#62;
 &#32;
-&#60;Canvas withToolbar&#62;
-  &#60;Story
-    name="Checkbox"
-    args={{
-      className: undefined,
-      helperText: "This is the helper text",
-      id: "test_id",
-      // ...
-    }}
-  &#62;
-    {args => &#60;Checkbox {...args} /&#62;}
-  &#60;/Story&#62;
-&#60;/Canvas&#62;
+The `Checkbox` component renders a checkbox input element.  ...
 &#32;
-&#60;ArgsTable story="Checkbox" /&#62;
+## Component Props
+&#32;
+&#60;Canvas of={CheckboxStories.WithControls} /&#62;
+&#32;
+&#60;ArgsTable of={CheckboxStories.WithControls} /&#62;
 &#32;
 ## Accessibility
 &#32;
@@ -94,21 +68,13 @@ Resources:
 &#32;
 Note that the `isChecked` property in this example is...
 &#32;
-&#60;Canvas&#62;
-  &#60;DSProvider&#62;
-    &#60;Checkbox
-      id="isChecked"
-      labelText="I am checked"
-      isChecked value="1"
-    /&#62;
-  &#60;/DSProvider&#62;
-&#60;/Canvas&#62;
+&#60;Canvas& of={CheckboxStories.Checked} /&#62;
 &#32;
 // More examples
 </code></pre>
             </td>
             <td>
-                <p>Story files are what allow us to see our React components in the <a href="https://nypl.github.io/nypl-design-system/reservoir/v1/?path=/story/components-form-elements-checkbox--checkbox">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
+                <p>MDX Story files outline the DS component documentation page in the <a href="https://nypl.github.io/nypl-design-system/reservoir/v3/?path=/docs/components-form-elements-checkbox--docs">Storybook viewer</a>. Without this file, they don't appear in a way where other engineers can understand what they look like and how they function to a user.</p>
 <p>This file uses the <code>.mdx</code> file extension for the ability to use JSX and React components in markdown files.</p>
 <p>Storybook has great documentation if you've never used it before. <a href="https://storybook.js.org/">Check out their documentation here.</a></p>
 <p>We use <a href="https://storybook.js.org/docs/react/essentials/controls">Controls</a> to show off component functionality.</p>
@@ -120,6 +86,101 @@ Note that the `isChecked` property in this example is...
 <li>Do the available Controls accurately represent what is customizable about the component?</li>
 </ul>
 </p>
+<p>Full <a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Checkbox/Checkbox.mdx">Checkbox.mdx</a>  example</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<table>
+    <thead>
+        <tr>
+            <th><code>Checkbox.stories.tsx</code></th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+<pre><code>import { Box, HStack, VStack } from "@chakra-ui/react";
+import Heading from "../Heading/Heading";
+import type { Meta, StoryObj } from "@storybook/react";
+&#32;
+import Checkbox from "./Checkbox";
+&#32;
+const argsBooleanType = (defaultValue = false) => ({
+  control: { type: "boolean" },
+  table: { defaultValue: { summary: defaultValue } },
+});
+&#32;
+const meta: Meta&#60;typeof Checkbox&#62; = {
+  title: "Components/Form Elements/Checkbox",
+  component: Checkbox,
+  argTypes: {
+    className: { control: false },
+    helperText: { control: { type: "text" } },
+    id: { control: false },
+    invalidText: { control: { type: "text" } },
+    isChecked: argsBooleanType(),
+    isDisabled: argsBooleanType(),
+    isIndeterminate: argsBooleanType(),
+    isInvalid: argsBooleanType(),
+    isRequired: argsBooleanType(),
+    labelText: { control: { type: "text" } },
+    name: { control: { type: "text" } },
+    onChange: { control: false },
+    showHelperInvalidText: argsBooleanType(true),
+    showLabel: argsBooleanType(true),
+    value: { control: { type: "text" } },
+  },
+};
+&#32;
+export default meta;
+type Story = StoryObj&#60;typeof Checkbox&#62;;
+&#32;
+/**
+ * Main Story for the Checkbox component. This must contains the `args`
+ * and `parameters` properties in this object.
+ */
+export const WithControls: Story = {
+  args: {
+    className: undefined,
+    helperText: "This is the helper text!",
+    id: "checkbox_id",
+    invalidText: "This is the error text :(",
+    isChecked: undefined,
+    isDisabled: false,
+    isIndeterminate: false,
+    isInvalid: false,
+    isRequired: false,
+    labelText: "Test Label",
+    name: "test_name",
+    onChange: undefined,
+    showHelperInvalidText: true,
+    showLabel: true,
+    value: "1",
+  },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/file/qShodlfNCJHb8n03IFyApM/Main?node-id=11895%3A658",
+    },
+    jest: ["Checkbox.test.tsx"],
+  },
+};
+&#32;
+// The following are additional Checkbox example Stories.
+export const Checked: Story = {
+  render: () => (
+    &#60;Checkbox id="isChecked" labelText="I am checked" isChecked value="1" /&#62;
+  ),
+};
+&#32;
+// More examples
+</code></pre>
+            </td>
+            <td><p>This file must contain the base `meta` object to define the component, its type, and the props. Once created, individual `Story`-typed components objects are created and exported so they can be declared in the `.mdx` file either through the `Canvas` or `ArgTypes` components.</p>
+<p>Full <a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Checkbox/Checkbox.stories.tsx">Checkbox.stories.tsx</a> example</p>
             </td>
         </tr>
     </tbody>
@@ -145,14 +206,9 @@ import renderer from "react-test-renderer";
 import Checkbox from "./Checkbox";
 &#32;
 describe("Checkbox Accessibility", () => {
-  it("Passes axe accessibility test", async () => {
+  it("passes axe accessibility test with string label", async () => {
     const { container } = render(
-      <Checkbox
-        id="inputID"
-        onChange={jest.fn()}
-        labelText="Test Label"
-        showLabel={false}
-      />
+      &#60;Checkbox id="inputID" onChange={jest.fn()} labelText="Test Label" /&#62;
     );
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -160,14 +216,8 @@ describe("Checkbox Accessibility", () => {
 });
 &#32;
 describe("Checkbox", () => {
-  let changeHandler;
-&#32;
-  beforeEach(() => {
-    changeHandler = jest.fn();
-  });
-&#32;
   it("Renders with a checkbox input and label", () => {
-    render(<Checkbox id="inputID" labelText="Test Label" />);
+    render(&#60;Checkbox id="inputID" labelText="Test Label" /&#62;);
     expect(screen.getByLabelText("Test Label")).toBeInTheDocument();
     expect(screen.getByRole("checkbox")).toBeInTheDocument();
   });
@@ -176,11 +226,11 @@ describe("Checkbox", () => {
 &#32;
   it("Renders the UI snapshot correctly", () => {
     const primary = renderer
-      .create(<Checkbox id="inputID" labelText="Test Label" />)
+      .create(&#60;Checkbox id="inputID" labelText="Test Label" /&#62;)
       .toJSON();
     const isInvalid = renderer
       .create(
-        <Checkbox id="checkbox-invalid" labelText="Test Label" isInvalid />
+        &#60;Checkbox id="checkbox-invalid" labelText="Test Label" isInvalid /&#62;
       )
       .toJSON();
     // More snapshot variations
@@ -199,6 +249,7 @@ describe("Checkbox", () => {
                     <li>Should it have certain properties in the browser? It's good to check that they're rendering as expected.</li>
                     <li>Does the UI change based on a user action? It's good to check that this is updating as expected.</li>
                 </ul>
+<p>Full <a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Checkbox/Checkbox.test.tsx">Checkbox.test.tsx</a> example</p>
             </td>
         </tr>
     </tbody>
@@ -215,34 +266,44 @@ describe("Checkbox", () => {
         <tr>
             <td>
 <pre><code>import {
-  Box,
+  chakra,
+  ChakraComponent,
   Checkbox as ChakraCheckbox,
   Icon,
   useMultiStyleConfig,
 } from "@chakra-ui/react";
-import * as React from "react";
+import React, { forwardRef } from "react";
 &#32;
-import HelperErrorText, {
-  HelperErrorTextType,
-} from "../HelperErrorText/HelperErrorText";
+import ComponentWrapper from "../ComponentWrapper/ComponentWrapper";
+import { HelperErrorTextType } from "../HelperErrorText/HelperErrorText";
+import { getAriaAttrs } from "../../utils/utils";
 &#32;
-export interface CheckboxProps {
+interface CheckboxIconProps {
+  // ...
+}
+&#32;
+export interface CheckboxProps extends CheckboxIconProps {
   // ...
   /** The checkbox's label. This will serve as the
     * text content for a `<label>` element if
     * `showlabel` is true, or an "aria-label" if
     * `showLabel` is false. */
-  labelText: string;
+  labelText: string | JSX.Element;
   // ...
 }
 &#32;
-export const Checkbox = chakra(
-  React.forwardRef<HTMLInputElement, CheckboxProps>((props, ref?) => {
+export const Checkbox: ChakraComponent&#60;
+  React.ForwardRefExoticComponent&#60;
+    CheckboxProps & React.RefAttributes&#60;HTMLInputElement&#62;
+  &#62;,
+  CheckboxProps
+&#62; = chakra(
+  forwardRef&#60;HTMLInputElement, CheckboxProps&#62;((props, ref?) => {
     const {
       className,
-      invalidText,
       helperText,
       id,
+      invalidText,
       isChecked,
       isDisabled = false,
       isIndeterminate = false,
@@ -250,6 +311,7 @@ export const Checkbox = chakra(
       isRequired = false,
       labelText,
       name,
+      onChange,
       showHelperInvalidText = true,
       showLabel = true,
       value,
@@ -257,50 +319,24 @@ export const Checkbox = chakra(
     } = props;
 &#32;
     const styles = useMultiStyleConfig("Checkbox", {});
-    const footnote: HelperErrorTextType =
-      isInvalid ? invalidText : helperText;
-    const ariaAttributes = {};
-    const onChange = props.onChange || onChangeDefault;
-&#32;
+    const footnote = isInvalid ? invalidText : helperText;
     // ...
 &#32;
     return (
-      &#60;&#62;
+      &#60;ComponentWrapper
+        helperText={helperText}
+        // ...
+        {...rest}
+      &#62;
         &#60;ChakraCheckbox
-          id={id}
           className={className}
-          name={name || "default"}
-          isDisabled={isDisabled}
-          isInvalid={isInvalid}
-          isRequired={isRequired}
-          isIndeterminate={isIndeterminate}
-          ref={ref}
-          value={value}
-          {...(isChecked !== undefined
-            ? {
-                isChecked,
-                onChange,
-              }
-            : {
-                defaultIsChecked: false,
-              })}
           icon={icon}
-          alignItems="flex-start"
-          __css={styles}
-          {...ariaAttributes}
-          {...rest}
+          id={id}
+          // ...
         &#62;
           {showLabel && labelText}
         &#60;/ChakraCheckbox&#62;
-        {footnote && showHelperInvalidText && (
-          &#60;HelperErrorText
-            id={`${id}-helperText`}
-            isInvalid={isInvalid}
-            text={footnote}
-            __css={styles.helperErrorText}
-          /&#62;
-        )}
-      &#60;/&#62;
+      &#60;ComponentWrapper/&#62;
     );
   }
 );
@@ -317,6 +353,53 @@ export default Checkbox;</code></pre>
                     <li>Do the <a href="http://themetronome.co/">product requirements</a> specify a component needing <code>aria-*</code> attributes in certain scenarios and in a particular mapping? This is a good place to build those into the components if it makes sense.</li>
                 </ul>
                 </p>
+<p>Full <a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Checkbox/Checkbox.tsx">Checkbox.tsx</a> example</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<table>
+    <thead>
+        <tr>
+            <th><code>checkboxChangelogData.ts</code></th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+<pre><code>/** This data is used to populate the ComponentChangelogTable component.
+ *
+ * date: string (when adding new entry during development, set value as "Prerelease")
+ * version: string (when adding new entry during development, set value as "Prerelease")
+ * type: "Bug Fix" | "New Feature" | "Update";
+ * affects: array["Accessibility" | "Documentation" | "Functionality" | "Styles"];
+ * notes: array (will render as a bulleted list, add one array element for each list element)
+ */
+import { ChangelogData } from "../../utils/ComponentChangelogTable";
+&#32;
+import ComponentWrapper from "../ComponentWrapper/ComponentWrapper";
+import { HelperErrorTextType } from "../HelperErrorText/HelperErrorText";
+import { getAriaAttrs } from "../../utils/utils";
+&#32;
+export const changelogData: ChangelogData[] = [
+  {
+    date: "2024-05-23",
+    version: "3.1.4",
+    type: "Update",
+    affects: ["Styles"],
+    notes: [
+      "Sets position relative so that is it visible when focused in a scrollable container.",
+    ],
+  },
+  // ...
+];
+</code></pre>
+            </td>
+            <td><p>This file contains an array of changelog data objects. Each object describes the type of changes per version for the component.</p>
+                </p>
+<p>Full <a href="https://github.com/NYPL/nypl-design-system/blob/development/src/components/Checkbox/checkboxChangelogData.ts">checkboxChangelogData.ts</a> example</p>
             </td>
         </tr>
     </tbody>
