@@ -29,7 +29,12 @@ All code reviews MUST be approved by at least 1 maintainer. As a contributor, pl
 **Maintainers:**
 - Marty Brutvan ([bigfishdesign13](http://github.com/bigfishdesign13))
 - Edwin Guzman ([edwinguzman](http://github.com/edwinguzman))
+
+**Contributors:**
 - Olivia Wong ([oliviawongnyc](https://github.com/oliviawongnyc))
+- Emma Mansell ([7emansell](https://github.com/7emansell))
+- Jackie Quach ([jackiequach](https://github.com/jackiequach))
+- Isabelle Stettler ([isastettler](https://github.com/isastettler))
 
 ## What do I do after my PR was approved?
 Congrats on your approval! To move forward, your code MUST now be merged into the `development` branch.
@@ -37,9 +42,9 @@ Congrats on your approval! To move forward, your code MUST now be merged into th
 Once your PR has been merged, you may be asked by a maintainer to run a release. Those instructions can be found [here](https://github.com/NYPL/nypl-design-system/wiki/How-to-Run-a-Release).
 
 ### Storybook
-Running the static Storybook instance locally is OPTIONAL and should not be necessary. When changes are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. This branch is used to deploy to [Github Pages](https://nypl.github.io/nypl-design-system/reservoir/v1).
+Running the static Storybook instance locally is OPTIONAL and should not be necessary. When changes are merged into `development`, Travis CI will automatically build the Storybook instance as a static site and deploy to the `gh-pages` branch. This branch is used to deploy to [Github Pages](https://nypl.github.io/nypl-design-system/reservoir/v3).
 
-If you need to test the static build locally, run `npm run build-storybook:v1` and then view the `reservoir/v1/index.html` file in a browser. No server needs to be running since this is a static website. If you do run the static Storybook `npm` script, do not commit the `storybook-static` directory.
+If you need to test the static build locally, run `npm run build-storybook:v3` and then view the `reservoir/v3/index.html` file in a browser. No server needs to be running since this is a static website. If you do run the static Storybook `npm` script, **do not commit the `storybook-static` directory**.
 
 ## Need help?
 Are you stuck or unsure how to make some of these things work? Publish a draft PR and we can provide pointers. Would you like extra clarification with some of these concepts? The [Design System slack channel](https://app.slack.com/client/T025G613T/CLH9PL04E) has a bunch of people who want to help.
