@@ -10,6 +10,8 @@ All Reservoir DS components are in the `src/components/` directory. Alongside th
 
 For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/reservoir/v3/?path=/docs/components-form-elements-checkbox--docs) component. Please note that what's in `development` may differ from the examples here.
 
+## .mdx file
+
 <table>
     <thead>
         <tr>
@@ -91,6 +93,8 @@ Note that the `isChecked` property in this example is...
         </tr>
     </tbody>
 </table>
+
+## .stories.tsx file
 
 <table>
     <thead>
@@ -186,6 +190,8 @@ export const Checked: Story = {
     </tbody>
 </table>
 
+## .test.tsx file
+
 <table>
     <thead>
         <tr>
@@ -254,6 +260,8 @@ describe("Checkbox", () => {
         </tr>
     </tbody>
 </table>
+
+## .tsx file
 
 <table>
     <thead>
@@ -358,6 +366,8 @@ export default Checkbox;</code></pre>
         </tr>
     </tbody>
 </table>
+
+## [name]ChangelogData.ts file
 
 <table>
     <thead>
