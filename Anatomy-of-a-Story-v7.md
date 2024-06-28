@@ -1,4 +1,4 @@
-**This for Storybook v7.x.**
+**This for Storybook v7.x. and is outdated. Please see the main [Anatomy of a Story](https://github.com/NYPL/nypl-design-system/wiki/Anatomy-of-a-Story) page.**
 
 This is a deep dive into how we write and structure a story for a component. To find out more about a component, check out the [Anatomy of a Component](https://github.com/NYPL/nypl-design-system/wiki/Anatomy-of-a-Component) page.
 
