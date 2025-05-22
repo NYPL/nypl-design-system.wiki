@@ -10,7 +10,7 @@ A scheduled release for the NYPL Reservoir Design System React Library will be c
 
 1. Edit the `CHANGELOG` so that all of the changes included in the `Prerelease` section now fall within a section named with the release number from step 1. Ensure that any breaking changes are listed in a `Breaking Changes` subsection.
 
-1. For all components that have been updated or added in the new release, update the `Latest Version` tables and the component changelogs with the new server number and, in the case of the component changelogs, add the date of the new release. During development, the word `Prerelease` will be used as a placeholder for the new version number. This should make it easy to search the code for the locations that need to be updated in this step.
+1. For all components that have been updated or added in the new release, update the `Latest Version` tables and the component changelogs with the new version number and, in the case of the component changelogs, add the date of the new release. During development, the word `Prerelease` will be used as a placeholder for the new version number. This should make it easy to search the code for the locations that need to be updated in this step.
 
 1. `commit` and `push` the release prep branch to GitHub. On GitHub, make a PR from the new release prep branch into the `development` branch and request appropriate reviewers. Title the PR `Prep for Release vX.X.X` and add the `Release` label.
 
