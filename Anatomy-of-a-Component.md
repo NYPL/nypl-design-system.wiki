@@ -1,6 +1,6 @@
 All Reservoir DS components are in the `src/components/` directory. Alongside the DS component are Storybook documentation and other components that include `AccessibilityGuide`, `Chakra`, `ComponentWrapper`, `DevelopmentGuide`, and `StyleGuide`. Generally, a DS component folder consists of the following:
 
-1. **A `__snapshots__` folder**: Snapshot tests created **automatically** by Jest through the `--updateSnapshot` flag. For example, if they need to be updated, run `npm test -- --updateSnapshot`.
+1. **A `__snapshots__` folder**: Snapshot tests created **automatically** by Jest through the `--updateSnapshot` flag, e.g. `npm test -- --updateSnapshot`.
 2. **A `.mdx` file**: This is the main file for a component's Storybook documentation page. The documentation includes the component version table, the table of contents, and other sections that describe the component and its features. The convention is to include little or no React code in this file besides the Storybook block components.
 3. **A `.stories.tsx` file**: This is the main file for the React code for a component, its variants, and working examples. The convention is to create a `meta` object to describe the component and its props, and various high-level `Story` components to render in the `.mdx` file described above.
 4. **A `.test.tsx` file**: This file contains Jest unit tests for the component.
@@ -8,7 +8,7 @@ All Reservoir DS components are in the `src/components/` directory. Alongside th
 6. **A `[name]ChangelogData.ts` file**: This contains all the changes per release for the component.
 7. **A `.scss` file**: Only true for components that need SCSS overrides for third-party component styles.
 
-For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/reservoir/v3/?path=/docs/components-form-elements-checkbox--docs) component. Please note that what's in `development` may differ from the examples here.
+For the purposes of this documentation, we'll be walking through the [`Checkbox`](https://nypl.github.io/nypl-design-system/reservoir/v4/?path=/docs/components-form-elements-checkbox--docs) component. Please note that what's in `development` may differ from the examples here.
 
 ## .mdx file
 
@@ -22,7 +22,12 @@ For the purposes of this documentation, we'll be walking through the [`Checkbox`
     <tbody>
         <tr>
             <td>
-<pre><code>import { ArgTypes, Canvas, Description, Meta } from "@storybook/blocks";
+<pre><code>import {
+  ArgTypes,
+  Canvas,
+  Description,
+  Meta,
+} from "@storybook/blocks";
 &#32;
 import ComponentChangelogTable from "../../utils/ComponentChangelogTable";
 import * as CheckboxStories from "./Checkbox.stories";
