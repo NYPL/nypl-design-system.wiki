@@ -27,27 +27,33 @@ For the purposes of this documentation, we'll be walking through the [`Checkbox`
   Canvas,
   Description,
   Meta,
-} from "@storybook/blocks";
+} from "@storybook/addon-docs/blocks";
 &#32;
-import ComponentChangelogTable from "../../utils/ComponentChangelogTable";
 import * as CheckboxStories from "./Checkbox.stories";
 import Link from "../Link/Link";
+import ComponentChangelogTable from "../../utils/ComponentChangelogTable";
+import ComponentDocsHeader from "../../utils/components/ComponentDocsHeader";
 import { changelogData } from "./checkboxChangelogData";
 &#32;
 &#60;Meta of={CheckboxStories} /&#62;
 &#32;
 # Checkbox
 &#32;
-| Component Version | DS Version |
-| ----------------- | ---------- |
-| Added             | `0.1.0`    |
-| Latest            | `3.1.4`    |
+&#60;ComponentDocsHeader
+  category="Form elements"
+  componentName="Checkbox"
+  summary="Input element that allows a user to toggle between checked and not checked states."
+  versionAdded="0.1.0"
+  versionLatest="4.2.0"
+/&#62;
+&#32;
+&#60;Canvas of={CheckboxStories.WithControls} /&#62;
 &#32;
 ## Table of Contents
 &#32;
-- {<Link href="#overview" target="_self">Overview</Link>}
-- {<Link href="#component-props" target="_self">Component Props</Link>}
-- {<Link href="#accessibility" target="_self">Accessibility</Link>}
+- [Overview](#overview)
+- [Component Props](#component-props)
+- [Accessibility](#accessibility)
 // ... other headings
 &#32;
 ## Overview
@@ -78,6 +84,11 @@ Note that the `isChecked` property in this example is...
 &#60;Canvas& of={CheckboxStories.Checked} /&#62;
 &#32;
 // More examples
+&#32;
+## Changelog
+&#32;
+&#60;ComponentChangelogTable changelogData={changelogData} /&#62;
+&#32;
 </code></pre>
             </td>
             <td>
@@ -116,11 +127,7 @@ import Heading from "../Heading/Heading";
 import type { Meta, StoryObj } from "@storybook/react";
 &#32;
 import Checkbox from "./Checkbox";
-&#32;
-const argsBooleanType = (defaultValue = false) => ({
-  control: { type: "boolean" },
-  table: { defaultValue: { summary: defaultValue } },
-});
+import { argsBooleanType } from "../../helpers/storybookUtils";
 &#32;
 const meta: Meta&#60;typeof Checkbox&#62; = {
   title: "Components/Form Elements/Checkbox",
@@ -285,23 +292,25 @@ describe("Checkbox", () => {
   Icon,
   useMultiStyleConfig,
 } from "@chakra-ui/react";
-import React, { forwardRef } from "react";
+import React, { forwardRef, InputHTMLAttributes } from "react";
 &#32;
 import ComponentWrapper from "../ComponentWrapper/ComponentWrapper";
 import { HelperErrorTextType } from "../HelperErrorText/HelperErrorText";
+import Icon from "../Icons/Icon";
 import { getAriaAttrs } from "../../utils/utils";
+import { useSafeId } from "../../hooks/useSafeId";
+import { useCheckboxGroup } from "../CheckboxGroup/CheckboxGroupContext";
 &#32;
 interface CheckboxIconProps {
   // ...
 }
 &#32;
-export interface CheckboxProps extends CheckboxIconProps {
-  // ...
-  /** The checkbox's label. This will serve as the
-    * text content for a `<label>` element if
-    * `showlabel` is true, or an "aria-label" if
-    * `showLabel` is false. */
-  labelText: string | JSX.Element;
+export interface CheckboxProps
+  extends Pick<BoxProps, keyof ChakraProps>,
+    CheckboxIconProps,
+    Omit<InputHTMLAttributes<HTMLInputElement>, "color" | "height" | "width"> {
+  /** Optional string to populate the HelperErrorText for standard state */
+  helperText?: HelperErrorTextType;
   // ...
 }
 &#32;
@@ -313,7 +322,6 @@ export const Checkbox: ChakraComponent&#60;
 &#62; = chakra(
   forwardRef&#60;HTMLInputElement, CheckboxProps&#62;((props, ref?) => {
     const {
-      className,
       helperText,
       id,
       invalidText,
@@ -323,35 +331,64 @@ export const Checkbox: ChakraComponent&#60;
       isInvalid = false,
       isRequired = false,
       labelText,
-      name,
+      name = "default",
       onChange,
       showHelperInvalidText = true,
       showLabel = true,
       value,
       ...rest
     } = props;
-&#32;
+    const mainId = useSafeId(id);
     const styles = useMultiStyleConfig("Checkbox", {});
+    const groupProps = useCheckboxGroup();
     const footnote = isInvalid ? invalidText : helperText;
-    // ...
+    // Use Chakra's default indeterminate icon.
+    const icon = !isIndeterminate ? <CheckboxIcon /> : undefined;
+    const ariaAttributes = getAriaAttrs({
+      footnote,
+      id: mainId,
+      labelText,
+      name: "Checkbox",
+      showLabel,
+    });
 &#32;
     return (
-      &#60;ComponentWrapper
+      <ComponentWrapper
+        data-testid="ds-checkbox"
         helperText={helperText}
-        // ...
+        helperTextStyles={styles.helperErrorText}
+        id={mainId}
+        invalidText={invalidText}
+        isInvalid={isInvalid}
+        showHelperInvalidText={showHelperInvalidText}
         {...rest}
-      &#62;
-        &#60;ChakraCheckbox
-          className={className}
+      >
+        <ChakraCheckbox
           icon={icon}
-          id={id}
-          // ...
-        &#62;
+          id={mainId}
+          isDisabled={groupProps?.isDisabled || isDisabled}
+          isIndeterminate={isIndeterminate}
+          isInvalid={groupProps?.isInvalid || isInvalid}
+          isRequired={groupProps?.isRequired || isRequired}
+          name={groupProps?.name || name}
+          ref={ref}
+          value={value}
+          {...(isChecked !== undefined
+            ? {
+                isChecked,
+                onChange,
+              }
+            : {
+                defaultChecked: false,
+              })}
+          __css={styles.base}
+          {...ariaAttributes}
+        >
           {showLabel && labelText}
-        &#60;/ChakraCheckbox&#62;
-      &#60;ComponentWrapper/&#62;
+        </ChakraCheckbox>
+      </ComponentWrapper>
     );
-  }
+  })
 );
 &#32;
 export default Checkbox;</code></pre>
@@ -394,18 +431,14 @@ export default Checkbox;</code></pre>
  */
 import { ChangelogData } from "../../utils/ComponentChangelogTable";
 &#32;
-import ComponentWrapper from "../ComponentWrapper/ComponentWrapper";
-import { HelperErrorTextType } from "../HelperErrorText/HelperErrorText";
-import { getAriaAttrs } from "../../utils/utils";
-&#32;
 export const changelogData: ChangelogData[] = [
   {
-    date: "2024-05-23",
-    version: "3.1.4",
+    date: "2026-06-09",
+    version: "4.2.0",
     type: "Update",
-    affects: ["Styles"],
+    affects: ["Accessibility", "Functionality"],
     notes: [
-      "Sets position relative so that is it visible when focused in a scrollable container.",
+      "Removed the default `aria-atomic` and `aria-live` attributes from the helper text div.",
     ],
   },
   // ...
